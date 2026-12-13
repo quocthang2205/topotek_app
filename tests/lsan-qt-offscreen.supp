@@ -1,0 +1,3 @@
+# Plugin offscreen của Qt không giải phóng màn hình và con trỏ giả nó tạo khi khởi động (368 byte,
+# một lần mỗi tiến trình). Chỉ bỏ qua đúng đường đó; leak trong mã của dự án vẫn bị báo.
+leak:QGuiApplicationPrivate::createPlatformIntegration
