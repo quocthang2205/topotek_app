@@ -23,12 +23,15 @@ public:
 
     void setPointPicking(bool on);  // tắt khi model không đo nhiệt được: bấm vào video không gửi gì
     void setFlipped(bool on);       // chỉ xoay hình hiển thị, không gửi gì lên gimbal
+    void setClickToMove(bool on);   // bật thì bấm vào hình phát pictureClicked thay cho framePointClicked
 
     // nullopt: chưa có khung hình, hoặc bấm vào viền đen.
     static std::optional<QPoint> mapToFrame(const QPointF& position, const QSize& widget, const QSize& frame);
 
 signals:
     void framePointClicked(const QPoint& point);
+    // Lệch so với giữa hình ĐANG HIỂN THỊ (đã tính xoay), đơn vị là bề rộng hình; phải và xuống là dương.
+    void pictureClicked(const QPointF& offset);
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -40,5 +43,6 @@ private:
     QString status_ = "video tắt";
     bool picking_ = true;
     bool flipped_ = false;
+    bool clickToMove_ = false;
     bool stopped_ = true;
 };

@@ -23,6 +23,7 @@ add_library(topotek-gui-lib STATIC
   main-window.cpp
   connection-bar.cpp
   auto-connect.cpp
+  touch-move.cpp
   theme.cpp
   top-bar.cpp
   record-bar.cpp

@@ -224,6 +224,7 @@ TEST_CASE(savesScreenshotsWhenAsked) {
     rig.connectGimbal();
     quick(rig, "quickGimbal")->click();
     quick(rig, "quickPad")->click();
+    quick(rig, "touchMove")->click();
     QTest::qWait(600);
     CHECK(rig.window.grab().save(folder + "/connected.png"));
     rig.window.setAdvancedVisible(true);

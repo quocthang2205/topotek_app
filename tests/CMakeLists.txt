@@ -53,7 +53,7 @@ if(TARGET topotek-gui-lib)
   endif()
   foreach(name test_gui_hold test_gui_safety test_gui_panels test_gui_video test_gui_serial test_gui_stop
                test_gui_rtsp test_gui_layout test_gui_joystick
-               test_gui_autoconnect)
+               test_gui_autoconnect test_gui_touch_move)
     add_executable(${name} ${name}.cpp)
     target_link_libraries(${name} PRIVATE test-support topotek-gui-lib Qt${QT_VERSION_MAJOR}::Test)
     add_test(NAME ${name} COMMAND ${name})

@@ -63,6 +63,11 @@ void VideoWidget::setFlipped(bool on) {
     update();
 }
 
+void VideoWidget::setClickToMove(bool on) {
+    clickToMove_ = on;
+    setCursor(on ? Qt::CrossCursor : Qt::ArrowCursor);
+}
+
 std::optional<QPoint> VideoWidget::mapToFrame(const QPointF& position, const QSize& widget, const QSize& frame) {
     if (frame.isEmpty() || widget.isEmpty()) {
         return std::nullopt;
@@ -108,6 +113,13 @@ void VideoWidget::mousePressEvent(QMouseEvent* event) {
     const QPointF position = event->localPos();
 #endif
     const auto point = mapToFrame(position, size(), frame_.size());
+    if (clickToMove_) {
+        if (point && event->button() == Qt::LeftButton) {
+            const QRectF target = fittedRect(size(), frame_.size());
+            emit pictureClicked((position - target.center()) / target.width());
+        }
+        return;
+    }
     if (picking_ && point) {
         // Gimbal nhận tọa độ theo khung hình nó gửi ra, không theo hình đã xoay trên màn hình.
         const QPoint opposite(frame_.width() - 1 - point->x(), frame_.height() - 1 - point->y());

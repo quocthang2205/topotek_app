@@ -108,6 +108,10 @@ Nút `Tự kết nối` (thanh trên, mặc định tắt): mở liên kết và
 mỗi 2 s để thanh trạng thái biết gimbal còn trả lời. Không gửi lệnh ghi hay chuyển động. Bấm `Ngắt` thì không tự nối
 lại. App nhớ nút này và nút `Xoay hình 180°` giữa các lần mở.
 
+Nút `Chạm để xoay` dưới video (mặc định tắt, không nhớ giữa các lần mở): chạm một điểm, app đọc góc (`GIC`) rồi gửi
+lệnh góc để điểm đó về giữa. `STOP` hủy lần chạm. Góc nhìn ngang mặc định 57° ở 1x là ước lượng từ ống kính theo trang
+bán lại, chưa đo; ô `zoom` phải nhập đúng số đang hiện trên hình. Chiều, độ chính xác trên máy thật chưa kiểm.
+
 Bảng `Camera`: ngày/đêm, độ phân giải ảnh và video; model đầy đủ có thêm cân bằng trắng, bù sáng EV, menu OSD (đo trên
 KHY10S90: ba lệnh này bị bỏ qua). Độ phân giải theo tài liệu hãng 2020, chưa thử; không đọc được giá trị cũ.
 

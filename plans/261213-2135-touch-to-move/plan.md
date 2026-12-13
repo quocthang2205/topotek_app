@@ -1,6 +1,6 @@
 ---
 title: "Chạm vào video để xoay gimbal (KHY10S90)"
-status: pending
+status: in-progress
 created: 2026-12-13
 ---
 
@@ -28,6 +28,12 @@ Mục tiêu: chạm vào một điểm trên video, gimbal xoay để điểm đ
 | Rủi ro | thấp | sai hiệu chỉnh thì lệch hoặc vọt | chưa rõ, có thể tự chuyển động |
 
 Đề xuất: làm cột 1 trước, rồi cột 2. Cột 3 chỉ thử một buổi.
+
+## Trạng thái (2026-12-13)
+
+Người dùng yêu cầu làm "chạm một lần" ngay. Đã code và test với gimbal giả (`apps/gui/touch-move.{h,cpp}`), bỏ qua
+phase 2. Góc nhìn 57° lấy từ thông số bán lại, người dùng chỉnh được trên giao diện; mức zoom nhập tay. Còn lại: thử
+trên máy thật (chiều, gimbal có theo lệnh góc không), đo góc nhìn theo zoom để thay số ước lượng.
 
 ## Các phase
 

@@ -152,7 +152,7 @@ void apply(QApplication& application) {
             padding: 6px 10px; font-weight: bold;
         }
         QPushButton:hover, QToolButton:hover { background: #5B769A; }
-        QPushButton:pressed, QToolButton:pressed, QToolButton:checked { background: #000000; border-color: %5; }
+        QPushButton:pressed, QPushButton:checked, QToolButton:pressed, QToolButton:checked { background: #000000; border-color: %5; }
         QPushButton:disabled, QToolButton:disabled { background: %2; color: %6; }
         QFrame#card QToolButton[bar="true"] { padding: 6px 1px; font-size: 12px; }
         QPushButton#stopAll {

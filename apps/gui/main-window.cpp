@@ -2,6 +2,7 @@
 
 #include <arpa/inet.h>
 
+#include <QCheckBox>
 #include <QCloseEvent>
 #include <QComboBox>
 #include <QGridLayout>
@@ -23,6 +24,7 @@
 #include "panels/panels.h"
 #include "side-bars.h"
 #include "top-bar.h"
+#include "touch-move.h"
 
 namespace {
 
@@ -87,6 +89,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), controller_(new G
         const bool pad = overlay == control.pad;
         over->addWidget(overlay, 0, 0, pad ? Qt::AlignLeft | Qt::AlignBottom : Qt::AlignRight | Qt::AlignTop);
     }
+
+    over->addWidget(makeTouchMove(controller_, video_, videoArea->findChild<QPushButton*>("touchMove"),
+                                  control.pad->findChild<QCheckBox*>("invertYaw"),
+                                  control.pad->findChild<QCheckBox*>("invertPitch")),
+                    0, 0, Qt::AlignLeft | Qt::AlignTop);
 
     auto* stage = new QHBoxLayout;
     stage->addWidget(recordBar);
@@ -168,6 +175,11 @@ QWidget* MainWindow::buildVideoArea() {
     flip->setCheckable(true);
     flip->setToolTip("Chỉ xoay hình đang xem trong app. Ảnh, video trên thẻ nhớ và phần mềm khác không đổi.");
     row->addWidget(flip);
+    // Không nhớ giữa các lần mở: chạm vào hình làm gimbal chuyển động nên phải bật có chủ ý.
+    auto* touch = namedButton("touchMove", "Chạm để xoay");
+    touch->setCheckable(true);
+    touch->setToolTip("Bật rồi chạm một điểm trên hình: gimbal xoay để điểm đó về giữa. STOP để hủy.");
+    row->addWidget(touch);
     layout->addLayout(row);
     connect(flip, &QPushButton::toggled, video_, &VideoWidget::setFlipped);
     connect(high, &QPushButton::clicked, this, [this] { startVideo(0); });
