@@ -10,6 +10,7 @@ struct TopBar {
     QWidget* widget;
     QToolButton* connectionToggle;  // hiện/ẩn hàng kết nối
     QToolButton* advancedToggle;    // hiện/ẩn ngăn các tab đầy đủ
+    QToolButton* autoConnect;       // tự mở liên kết và video
 };
 
 TopBar makeTopBar(GimbalController* controller, VideoWidget* video);

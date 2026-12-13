@@ -104,8 +104,12 @@ trên máy thật nên chiều và tốc độ chưa xác nhận.
 Nút `Xoay hình 180°` dưới video chỉ xoay hình đang xem trong app (khi hình bị ngược), không gửi gì lên gimbal; ảnh và
 video trên thẻ nhớ không đổi. Nút `Rotate 0/180` trong tab Image mới là cài đặt trên gimbal (`ROT`).
 
-Bảng `Camera`: cân bằng trắng, bù sáng EV, độ phân giải ảnh và video, menu OSD. Gói theo tài liệu hãng 2020,
-chưa thử trên máy thật; gimbal không trả giá trị hiện tại nên không khôi phục được giá trị cũ.
+Nút `Tự kết nối` (thanh trên, mặc định tắt): mở liên kết và video 1080p ngay khi mở app, rồi gửi một gói đọc (`PA2`)
+mỗi 2 s để thanh trạng thái biết gimbal còn trả lời. Không gửi lệnh ghi hay chuyển động. Bấm `Ngắt` thì không tự nối
+lại. App nhớ nút này và nút `Xoay hình 180°` giữa các lần mở.
+
+Bảng `Camera`: ngày/đêm, độ phân giải ảnh và video; model đầy đủ có thêm cân bằng trắng, bù sáng EV, menu OSD (đo trên
+KHY10S90: ba lệnh này bị bỏ qua). Độ phân giải theo tài liệu hãng 2020, chưa thử; không đọc được giá trị cũ.
 
 Bố cục:
 

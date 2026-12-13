@@ -76,7 +76,7 @@ PanelBase* viewOverlay(GimbalController* controller, QTabWidget* tabs) {
     PanelBase* overlay = makeOverlay(controller, "viewOverlay", "Khung hình");
     auto* row = overlay->row();
     for (int mode = 0; mode < 4; ++mode) {
-        markThermalOnly(choice(row, tabs, "pipMode", "Đặt pip", mode, QString("PiP %1").arg(mode)));
+        markFullModelOnly(choice(row, tabs, "pipMode", "Đặt pip", mode, QString("PiP %1").arg(mode)));
     }
     auto* light = overlay->row();
     quick(light, "Day", tabButton(tabs, "Image", "Day"));
@@ -167,11 +167,11 @@ ControlBar makeControlBar(GimbalController* controller, QTabWidget* tabs, const 
     add("quickFocus", "Focus", theme::Glyph::Focus, makeFocusOverlay(controller));
     add("quickCamera", "Camera", theme::Glyph::Camera, makeCameraOverlay(controller));
     add("quickPalette", "Bảng màu", theme::Glyph::Palette, paletteOverlay(controller, tabs));
-    markThermalOnly(bar->findChild<QToolButton*>("quickPalette"));
+    markFullModelOnly(bar->findChild<QToolButton*>("quickPalette"));
     auto* thermal = barButton(layout, "quickThermal", "Nhiệt/LRF", theme::Glyph::Thermal,
                               "Mở tab đo nhiệt và đo khoảng cách (laser)");
     QObject::connect(thermal, &QToolButton::clicked, bar, [openTab] { openTab("Thermal / Laser"); });
-    markThermalOnly(thermal);
+    markFullModelOnly(thermal);
     layout->addStretch(1);
 
     // Joystick bật tắt độc lập để vừa quay vừa zoom được.

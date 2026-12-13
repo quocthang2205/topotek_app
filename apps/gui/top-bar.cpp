@@ -69,6 +69,8 @@ TopBar makeTopBar(GimbalController* controller, VideoWidget* video) {
     stream->setObjectName("videoState");
     auto* connection = toggle("connectionToggle", "Kết nối", theme::Glyph::Link, "Hiện/ẩn hàng kết nối");
     auto* advanced = toggle("advancedToggle", "Nâng cao", theme::Glyph::Sliders, "Hiện/ẩn đầy đủ các lệnh");
+    auto* automatic = toggle("autoConnect", "Tự kết nối", theme::Glyph::Link,
+                             "Mở liên kết và video ngay khi mở app, rồi hỏi gimbal mỗi 2 s (chỉ đọc).");
     auto* stop = new QPushButton("STOP");
     stop->setObjectName("stopAll");
     stop->setAutoDefault(false);
@@ -81,6 +83,7 @@ TopBar makeTopBar(GimbalController* controller, VideoWidget* video) {
     layout->addSpacing(16);
     layout->addWidget(stream);
     layout->addSpacing(16);
+    layout->addWidget(automatic);
     layout->addWidget(connection);
     layout->addWidget(advanced);
     layout->addWidget(stop);
@@ -99,5 +102,5 @@ TopBar makeTopBar(GimbalController* controller, VideoWidget* video) {
     QObject::connect(controller, &GimbalController::connectedChanged, bar, refresh);
     timer->start(kRefreshMs);
     refresh();
-    return {bar, connection, advanced};
+    return {bar, connection, advanced, automatic};
 }

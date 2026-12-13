@@ -2,6 +2,7 @@
 
 #include <string>
 
+#include "model-features.h"
 #include "overlay.h"
 
 namespace {
@@ -18,7 +19,7 @@ void sendFrame(GimbalController* controller, const QString& name, const std::str
 }
 
 // Một dòng "chọn rồi đặt". Camera một ống kính chỉ dùng chữ số thứ hai, chữ số đầu để 0.
-void setting(PanelBase* panel, const QString& title, const char* id, const QStringList& choices, int current,
+QHBoxLayout* setting(PanelBase* panel, const QString& title, const char* id, const QStringList& choices, int current,
              int firstValue) {
     auto* row = panel->row(title);
     auto* box = panel->combo(row, {}, choices);
@@ -30,6 +31,7 @@ void setting(PanelBase* panel, const QString& title, const char* id, const QStri
         sendFrame(controller, title + " " + box->currentText(), std::string("D2w") + id + "0" + value);
     }, kByManual);
     apply->setObjectName(QString("apply") + id);
+    return row;
 }
 
 }  // namespace
@@ -71,14 +73,19 @@ PanelBase* makeFocusOverlay(GimbalController* controller) {
 
 PanelBase* makeCameraOverlay(GimbalController* controller) {
     PanelBase* overlay = makeOverlay(controller, "cameraOverlay", "Camera");
-    setting(overlay, "Cân bằng trắng", "AWB",
+    auto* light = overlay->row("Ngày/đêm");
+    overlay->command(light, "Ngày (màu)", [](Gimbal& g) { return g.day(); });
+    overlay->command(light, "Đêm (đen trắng)", [](Gimbal& g) { return g.night(); });
+
+    // Đo trên KHY10S90: gimbal chỉ dội lại cân bằng trắng, bù sáng và menu, hình không đổi.
+    markFullModelOnly(setting(overlay, "Cân bằng trắng", "AWB",
             {"Tự động", "Ban đêm", "Đèn sợi đốt", "Huỳnh quang", "Huỳnh quang ấm", "Ban ngày", "Nhiều mây",
-             "Chạng vạng", "Bóng râm"}, 0, 0);
-    setting(overlay, "Bù sáng EV", "EVS", {"-3", "-2", "-1", "0", "+1", "+2", "+3"}, 3, 0);
+             "Chạng vạng", "Bóng râm"}, 0, 0));
+    markFullModelOnly(setting(overlay, "Bù sáng EV", "EVS", {"-3", "-2", "-1", "0", "+1", "+2", "+3"}, 3, 0));
     setting(overlay, "Ảnh chụp", "PIC", {"4 MP", "8 MP", "13 MP", "16 MP"}, 0, 0);
     setting(overlay, "Video", "VID", {"720p", "1080p"}, 1, 0);
 
-    overlay->text("Menu OSD của camera (hiện trên hình)");
+    markFullModelOnly(overlay->text("Menu OSD của camera (hiện trên hình)"));
     const auto key = [overlay, controller](QHBoxLayout* row, const QString& text, char code) {
         overlay->button(row, text, [controller, text, code] {
             sendFrame(controller, "menu " + text, std::string("D2wMNU0") + code);
@@ -92,5 +99,7 @@ PanelBase* makeCameraOverlay(GimbalController* controller) {
     key(bottom, "Trái", '3');
     key(bottom, "Xuống", '2');
     key(bottom, "Phải", '4');
+    markFullModelOnly(top);
+    markFullModelOnly(bottom);
     return overlay;
 }

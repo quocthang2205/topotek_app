@@ -43,7 +43,7 @@ QWidget* makeRecordBar(GimbalController* controller, QTabWidget* tabs, const Ope
     forwardTo(snap, tabButton(tabs, "Capture", "Ảnh thường"));
     auto* both = barButton(layout, "quickSnapBoth", "Chụp 2 ảnh", theme::Glyph::Snapshot, "Chụp cả ảnh thường và nhiệt");
     forwardTo(both, tabButton(tabs, "Capture", "Cả hai"));
-    markThermalOnly(both);
+    markFullModelOnly(both);
     showResult(controller, layout, "snap", "snapResult");
     layout->addStretch(1);
 

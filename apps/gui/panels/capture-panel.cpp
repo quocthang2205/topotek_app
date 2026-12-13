@@ -40,7 +40,7 @@ QWidget* makeCapturePanel(GimbalController* controller) {
             controller->runAsync("snap", [kind](Gimbal& g) { return feedbackText(g.snap(kind), "ok"); });
         });
         if (kind != SnapKind::Visible) {
-            markThermalOnly(button);
+            markFullModelOnly(button);
         }
     };
     snapButton("Cả hai", SnapKind::VisibleAndThermal);

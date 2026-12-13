@@ -13,9 +13,11 @@
 #include <QScrollArea>
 #include <QTabWidget>
 #include <QTime>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include "auto-connect.h"
 #include "connection-bar.h"
 #include "model-features.h"
 #include "panels/panels.h"
@@ -101,17 +103,23 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), controller_(new G
     setCentralWidget(central);
     auto* model = connection->findChild<QComboBox*>("model");
     const auto applyModel = [this, model](int index) {
-        setThermalFeatures(index != 0);
+        setFullModelFeatures(index != 0);
         setWindowTitle("Topotek gimbal - " + model->currentText());
     };
     connect(model, QOverload<int>::of(&QComboBox::currentIndexChanged), this, applyModel);
     applyModel(model->currentIndex());
+    autoConnect_ = installAutoConnect(top.autoConnect, controller_, connection->findChild<QPushButton*>("connect"),
+                                      [this] {
+                                          if (video_->isStopped()) {
+                                              startVideo(0);
+                                          }
+                                      });
     resize(1280, 800);
 }
 
-void MainWindow::setThermalFeatures(bool on) {
+void MainWindow::setFullModelFeatures(bool on) {
     for (QWidget* widget : findChildren<QWidget*>()) {
-        if (widget->property(kThermalOnly).toBool()) {
+        if (widget->property(kFullModelOnly).toBool()) {
             widget->setVisible(on);
         }
     }
@@ -179,6 +187,7 @@ void MainWindow::startVideo(int stream) {
 }
 
 void MainWindow::shutdown() {
+    autoConnect_->stop();  // không để nó mở lại liên kết trong lúc đóng
     controller_->disconnectDevice();  // dừng gimbal trước: tắt video có thể mất thời gian
     video_->stopVideo();
 }

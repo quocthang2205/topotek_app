@@ -1,4 +1,4 @@
-// Cửa sổ chính. Không tự kết nối hay gửi gì: người dùng bấm Kết nối.
+// Cửa sổ chính. Không tự kết nối hay gửi gì, trừ khi bật "Tự kết nối" (chỉ gửi gói đọc).
 #pragma once
 
 #include <QMainWindow>
@@ -7,6 +7,7 @@
 #include "video-widget.h"
 
 class QLineEdit;
+class QTimer;
 class QTabWidget;
 class QToolButton;
 
@@ -22,7 +23,7 @@ public:
     VideoWidget* video() { return video_; }
     QTabWidget* tabs() { return tabs_; }
     void setAdvancedVisible(bool visible);  // ngăn chứa các tab đầy đủ
-    void setThermalFeatures(bool on);       // phần nhiệt, laser, bảng màu, PiP
+    void setFullModelFeatures(bool on);       // phần KHY10S90 không có hoặc bỏ qua
 
 protected:
     void closeEvent(QCloseEvent* event) override;
@@ -38,4 +39,5 @@ private:
     QLineEdit* ip_ = nullptr;
     QWidget* drawer_ = nullptr;
     QToolButton* advanced_ = nullptr;
+    QTimer* autoConnect_ = nullptr;
 };

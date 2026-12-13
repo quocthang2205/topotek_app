@@ -22,6 +22,7 @@ add_library(topotek-gui-lib STATIC
   video-widget.cpp
   main-window.cpp
   connection-bar.cpp
+  auto-connect.cpp
   theme.cpp
   top-bar.cpp
   record-bar.cpp

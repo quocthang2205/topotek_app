@@ -18,7 +18,7 @@ void addDisplay(PanelBase* panel) {
     panel->button(pip, "PiP kế tiếp", [panel] {
         panel->writeThenRead("pip kế", [](Gimbal& g) { return g.pip(); }, 'D', "PIP");
     });
-    markThermalOnly(pip);  // một camera thì không có hình trong hình
+    markFullModelOnly(pip);  // một camera thì không có hình trong hình
     auto* palette = panel->row("Palette");
     QStringList indexes;
     for (int i = 0; i <= 0x0B; ++i) {
@@ -33,7 +33,7 @@ void addDisplay(PanelBase* panel) {
     panel->button(palette, "Palette kế tiếp", [panel] {
         panel->writeThenRead("palette kế", [](Gimbal& g) { return g.palette(); }, 'D', "IMG");
     });
-    markThermalOnly(palette);
+    markFullModelOnly(palette);
     auto* light = panel->row("Ngày/đêm");
     panel->command(light, "Day", [](Gimbal& g) { return g.day(); });
     panel->command(light, "Night", [](Gimbal& g) { return g.night(); });

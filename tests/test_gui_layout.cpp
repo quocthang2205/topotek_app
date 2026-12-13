@@ -164,6 +164,24 @@ TEST_CASE(flipButtonRotatesThePictureAndClickCoordinatesButSendsNothing) {
     CHECK_EQ(clicked.y(), 359 - upright.y());
 }
 
+TEST_CASE(cameraPanelHidesWhatKhy10s90IgnoresAndKeepsDayNight) {
+    GuiRig rig;
+    rig.window.findChild<QComboBox*>("model")->setCurrentIndex(0);
+    rig.connectGimbal();
+    quick(rig, "quickCamera")->click();
+    for (const char* name : {"applyAWB", "applyEVS"}) {
+        CHECK(!rig.window.findChild<QAbstractButton*>(name)->isVisible());
+    }
+    CHECK(!inOverlay(rig, "cameraOverlay", "Menu")->isVisible());
+    for (const auto& [name, expected] : {std::pair{"Đêm (đen trắng)", "IRC 01"}, std::pair{"Ngày (màu)", "IRC 00"}}) {
+        QAbstractButton* button = inOverlay(rig, "cameraOverlay", name);
+        CHECK(button->isVisible());
+        const std::size_t before = rig.settledCount();
+        button->click();
+        CHECK(rig.sawSince(before, expected));
+    }
+}
+
 TEST_CASE(stopStaysReachableWithEverythingCollapsed) {
     GuiRig rig;
     rig.connectGimbal();

@@ -19,6 +19,7 @@ public:
     VideoPipeline* pipeline() { return pipeline_; }
     QSize frameSize() const { return frame_.size(); }
     QString status() const { return status_; }
+    bool isStopped() const { return stopped_; }  // chưa bật, hoặc đã bấm tắt
 
     void setPointPicking(bool on);  // tắt khi model không đo nhiệt được: bấm vào video không gửi gì
     void setFlipped(bool on);       // chỉ xoay hình hiển thị, không gửi gì lên gimbal
@@ -39,4 +40,5 @@ private:
     QString status_ = "video tắt";
     bool picking_ = true;
     bool flipped_ = false;
+    bool stopped_ = true;
 };

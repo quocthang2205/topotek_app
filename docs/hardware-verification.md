@@ -82,4 +82,41 @@ Dấu của pitch so với khoảng -45..120°: chưa đo.
 `1.0x` vẫn xuôi). Luồng này giờ là HEVC 1920x1080, lần đo 17:16 là H.264; chưa rõ vì sao đổi. `stream=1` không lấy được
 hình (1 lần ffmpeg, 1 lần ffprobe). Chưa thử ghi `ROT` 02.
 
+## Luồng video bị vỡ (2026-12-13 21:21)
+
+Điều kiện: KHY10S90 `B0100424355097`, `stream=0` H.265 Main 1920x1080 30 fps, laptop qua Wi-Fi 2.4 GHz (kênh 2,
+link 130 Mbit/s), `rtspsrc latency=200`, mỗi lượt 40 s, app vẫn đang xem cùng luồng (đường Wi-Fi tải hai luồng).
+Đếm bằng jitter buffer của GStreamer và cờ DISCONT sau `rtph265depay`.
+
+| Lượt | Gói RTP mất / nhận | Khung bị đứt | Mbit/s |
+|---|---|---|---|
+| UDP 1 | 34 / 145297 | 10 / 1218 | 40.3 |
+| TCP 1 | 0 / 145791 | 0 / 1231 | 40.8 |
+| UDP 2 | 9 / 145400 | 4 / 1230 | 40.7 |
+| TCP 2 | 0 / 144956 | 0 / 1238 | 40.9 |
+
+`RcvbufErrors` = 0 ở mọi lượt, nên gói không rơi do bộ đệm UDP của máy. App đã chuyển sang TCP. Chưa đo: độ trễ,
+chạy lâu, chỉ một luồng, cắm cáp.
+
+## Lệnh camera (2026-12-13 22:05)
+
+KHY10S90, gửi từng gói, chụp một khung `stream=0` sau 3 s rồi so màu trung bình. Cảnh có người cử động nên sai lệch
+vài đơn vị là nhiễu. Log gói: `docs/hardware/2026-12-13-camera-settings-test*.log`.
+
+| Lệnh | Địa chỉ nguồn | Trả lời | Hình |
+|---|---|---|---|
+| `AWB` 02, 05, 00, 22 | `P` và `U` (22 chỉ `U`) | dội nguyên gói | không đổi |
+| `EVS` 06 (+3), 00 (-3, chỉ `P`), 03 | `P` và `U` | dội nguyên gói | độ sáng không đổi |
+| `MNU` 06 | `P` và `U` | dội nguyên gói | không có menu |
+| `IRC` 01 / 00 (đối chứng) | `P` | không có | đen trắng / có màu lại |
+
+Kết luận cho máy này (n = 1 mỗi lệnh): `IRC` có tác dụng; `AWB`, `EVS`, `MNU` không thấy tác dụng. `PIC`, `VID` chưa
+thử vì không đọc được giá trị cũ. Chữ OSD `533.0m` đã có từ khung đầu, chưa rõ nguồn. Người dùng
+xác nhận đầu camera không có laser, nên đây không phải số đo của LRF trên máy.
+
+Thử thêm lệnh bước `AWB` 0A / 0B (22:2x, log `*-awb-step.log`, `*-awb-repeat.log`): trong lượt đầu, sau chuỗi bước rồi
+`AWB` 00, tỉ lệ đỏ/xanh dương đổi từ 1.83 xuống 1.09. Lượt lặp lại, `02`, `05`, `0A`, `00` đều không đổi (0.97-1.02);
+lúc đó người trong khung đã đổi chỗ. Chưa chứng minh được lệnh nào làm đổi màu; khả năng là cân bằng trắng tự động
+của camera phản ứng theo cảnh (giả thuyết). Muốn chốt cần cảnh đứng yên.
+
 PDF SHD ghi số trong `TMP` là số bù hai (`EC78` = -50,00 °C); thư viện đang đọc không dấu. Máy này không trả `TMP`.

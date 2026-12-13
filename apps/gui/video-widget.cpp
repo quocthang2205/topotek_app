@@ -39,10 +39,12 @@ void VideoWidget::startRtsp(const QString& url) {
 }
 
 void VideoWidget::startPipeline(const QString& description, const QString& location) {
+    stopped_ = false;
     pipeline_->start(description, location);
 }
 
 void VideoWidget::stopVideo() {
+    stopped_ = true;
     pipeline_->stop();
 }
 
