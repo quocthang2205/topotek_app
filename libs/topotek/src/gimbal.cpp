@@ -34,7 +34,10 @@ Gimbal::~Gimbal() {
 
 void Gimbal::stopActiveOutputs() {
     std::lock_guard<std::mutex> lock(motionMutex_);
-    if (rateActive_) {
+    if (trackingActive_) {
+        sendRepeated('D', "TRC", "01");
+    }
+    if (rateActive_ || trackingActive_) {
         sendRepeated('G', "PTZ", "00");
     }
     if (zoomActive_) {
@@ -102,11 +105,12 @@ bool Gimbal::sendContinuous(bool& active, bool starts, char dst, std::string_vie
     return sent;
 }
 
-bool Gimbal::sendMotion(char dst, std::string_view id, std::string_view data) {
+bool Gimbal::sendMotion(char dst, std::string_view id, std::string_view data, bool steers) {
     bool sent = false;
     {
         std::lock_guard<std::mutex> lock(motionMutex_);
         ++motionEpoch_;
+        steerEpoch_ += steers ? 1 : 0;
         sent = sendWrite(dst, id, data);
     }
     motionChanged_.notify_all();

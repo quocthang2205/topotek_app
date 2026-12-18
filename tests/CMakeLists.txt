@@ -17,6 +17,7 @@ foreach(name
     test_real_replies
     test_reply_matching
     test_stop_paths
+    test_tracking
     test_stream_framer
     test_serial)
   add_executable(${name} ${name}.cpp)
@@ -53,9 +54,13 @@ if(TARGET topotek-gui-lib)
   endif()
   foreach(name test_gui_hold test_gui_safety test_gui_panels test_gui_video test_gui_serial test_gui_stop
                test_gui_rtsp test_gui_layout test_gui_joystick
-               test_gui_autoconnect test_gui_touch_move)
+               test_gui_autoconnect test_gui_touch_move test_gui_tracking test_gui_stream_record
+               test_target_tracker test_track_control test_track_math test_track_estimator test_track_closed_loop)
     add_executable(${name} ${name}.cpp)
     target_link_libraries(${name} PRIVATE test-support topotek-gui-lib Qt${QT_VERSION_MAJOR}::Test)
+    if(name STREQUAL "test_gui_stream_record")
+      target_link_libraries(${name} PRIVATE PkgConfig::GST)
+    endif()
     add_test(NAME ${name} COMMAND ${name})
     # LSAN_OPTIONS chỉ có tác dụng khi build với sanitizer; dấu nháy vì đường dẫn có thể chứa dấu cách.
     set_tests_properties(${name} PROPERTIES TIMEOUT 180 ENVIRONMENT

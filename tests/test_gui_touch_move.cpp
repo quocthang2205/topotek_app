@@ -11,7 +11,7 @@ namespace {
 
 using test::GuiRig;
 
-constexpr double kFovDeg = 57.0;
+constexpr double kFovDeg = 61.5;
 
 struct Target {
     double yaw;
@@ -84,7 +84,10 @@ TEST_CASE(aTapMovesByTheAngleOfThatPoint) {
     const auto move = moveSince(rig, before);
     CHECK(move.has_value());
     CHECK(std::abs(move->yaw - expected(0.25)) < 0.3);
-    CHECK(std::abs(move->pitch - expected(-0.14)) < 0.3);  // lên trên là pitch âm
+    // Lên trên là pitch âm. Điểm nằm lệch ngang thì góc ngẩng nhỏ hơn điểm cùng độ cao ở giữa hình.
+    const double slope = std::tan(expected(-0.14) * 3.14159265358979 / 180.0);
+    const double aside = std::cos(expected(0.25) * 3.14159265358979 / 180.0);
+    CHECK(std::abs(move->pitch - std::atan(slope * aside) * 180.0 / 3.14159265358979) < 0.3);
 }
 
 TEST_CASE(zoomShrinksTheStepAndInvertBoxesFlipIt) {

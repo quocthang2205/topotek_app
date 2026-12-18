@@ -77,6 +77,11 @@ bool Gimbal::stop() {
     {
         std::lock_guard<std::mutex> lock(motionMutex_);
         ++motionEpoch_;
+        ++steerEpoch_;
+        // Bỏ bám trước khi dừng trục, nếu không gimbal lại xoay theo mục tiêu ngay sau gói dừng.
+        if (trackingActive_) {
+            trackingActive_ = !sendRepeated('D', "TRC", "01");
+        }
         sent = sendRepeated('G', "PTZ", "00");
         rateActive_ = rateActive_ && !sent;
     }
@@ -93,7 +98,7 @@ bool Gimbal::down90() {
 }
 
 bool Gimbal::yawMode(YawMode mode) {
-    return sendMotion('G', "PTZ", toHex(static_cast<std::uint32_t>(mode), 2));
+    return sendMotion('G', "PTZ", toHex(static_cast<std::uint32_t>(mode), 2), false);
 }
 
 bool Gimbal::calibrate() {
@@ -101,7 +106,7 @@ bool Gimbal::calibrate() {
 }
 
 bool Gimbal::motor(bool on) {
-    return sendMotion('G', "GMS", on ? "01" : "00");
+    return sendMotion('G', "GMS", on ? "01" : "00", false);
 }
 
 bool Gimbal::rate(int yawSpeed, int pitchSpeed) {
@@ -117,6 +122,7 @@ bool Gimbal::sendMoving(std::string_view id, std::string_view data) {
     {
         std::lock_guard<std::mutex> lock(motionMutex_);
         ++motionEpoch_;
+        ++steerEpoch_;
         rateActive_ = true;
         sent = sendWrite('G', id, data);
     }
@@ -164,6 +170,7 @@ bool Gimbal::goTo(std::optional<double> yaw, std::optional<double> pitch, std::o
     {
         std::lock_guard<std::mutex> lock(motionMutex_);
         ++motionEpoch_;
+        ++steerEpoch_;
         for (const auto& packet : packets) {
             sent = sendPacket(packet) && sent;
         }

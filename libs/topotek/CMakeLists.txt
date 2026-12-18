@@ -17,6 +17,7 @@ add_library(topotek STATIC
   src/packet_log_queue.cpp
   src/gimbal_request.cpp
   src/gimbal_motion.cpp
+  src/gimbal_tracking.cpp
   src/gimbal_goto_wait.cpp
   src/gimbal_bench.cpp
   src/gimbal_lens.cpp

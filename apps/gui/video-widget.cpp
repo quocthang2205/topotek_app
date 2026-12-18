@@ -33,8 +33,10 @@ VideoWidget::VideoWidget(QWidget* parent) : QWidget(parent), pipeline_(new Video
 
 void VideoWidget::startRtsp(const QString& url) {
     // TCP: luồng 1080p cỡ 40 Mbit/s qua Wi-Fi bị mất gói khi đi UDP, hình vỡ tới keyframe kế tiếp.
-    startPipeline("rtspsrc name=src protocols=tcp latency=200 ! application/x-rtp,media=video ! decodebin ! videoconvert ! "
-                  "video/x-raw,format=BGRx ! appsink name=sink max-buffers=1 drop=true sync=false",
+    startPipeline("rtspsrc name=src protocols=tcp latency=200 ! application/x-rtp,media=video ! tee name=encoded "
+                  "encoded. ! queue ! decodebin ! videoconvert ! video/x-raw,format=BGRx ! "
+                  "appsink name=sink max-buffers=1 drop=true sync=false "
+                  "encoded. ! queue ! appsink name=rtp sync=false async=false",
                   url);
 }
 
@@ -65,7 +67,22 @@ void VideoWidget::setFlipped(bool on) {
 
 void VideoWidget::setClickToMove(bool on) {
     clickToMove_ = on;
-    setCursor(on ? Qt::CrossCursor : Qt::ArrowCursor);
+    updateCursor();
+}
+
+void VideoWidget::setClickToTrack(bool on) {
+    clickToTrack_ = on;
+    updateCursor();
+}
+
+void VideoWidget::setTrackBox(const QRectF& box, bool seen) {
+    trackBox_ = box;
+    trackSeen_ = seen;
+    update();
+}
+
+void VideoWidget::updateCursor() {
+    setCursor(clickToMove_ || clickToTrack_ ? Qt::CrossCursor : Qt::ArrowCursor);
 }
 
 std::optional<QPoint> VideoWidget::mapToFrame(const QPointF& position, const QSize& widget, const QSize& frame) {
@@ -96,6 +113,12 @@ void VideoWidget::paintEvent(QPaintEvent*) {
             painter.translate(-target.center());
         }
         painter.drawImage(target, frame_);
+        if (!trackBox_.isEmpty()) {
+            painter.setPen(QPen(trackSeen_ ? QColor(0x3D, 0xDC, 0x84) : QColor(0xFF, 0xB3, 0x00), 2));
+            painter.drawRect(QRectF(target.x() + trackBox_.x() * target.width(),
+                                    target.y() + trackBox_.y() * target.height(),
+                                    trackBox_.width() * target.width(), trackBox_.height() * target.height()));
+        }
         return;
     }
     // Chưa có hình: biểu tượng mờ phía trên dòng trạng thái.
@@ -113,6 +136,15 @@ void VideoWidget::mousePressEvent(QMouseEvent* event) {
     const QPointF position = event->localPos();
 #endif
     const auto point = mapToFrame(position, size(), frame_.size());
+    if (clickToTrack_) {
+        if (point && event->button() == Qt::LeftButton) {
+            const QRectF target = fittedRect(size(), frame_.size());
+            const QPointF shown((position.x() - target.x()) / target.width(),
+                                (position.y() - target.y()) / target.height());
+            emit trackPointClicked(flipped_ ? QPointF(1.0 - shown.x(), 1.0 - shown.y()) : shown);
+        }
+        return;
+    }
     if (clickToMove_) {
         if (point && event->button() == Qt::LeftButton) {
             const QRectF target = fittedRect(size(), frame_.size());

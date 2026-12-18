@@ -10,7 +10,7 @@ namespace {
 
 Value sdValue(const topotek::SdInfo& sd) {
     Value value = Value::object();
-    return value.add("free_mb", sd.freeMb).add("total_mb", sd.totalMb);
+    return value.add("card_present", sd.cardPresent).add("free_mb", sd.freeMb).add("total_mb", sd.totalMb);
 }
 
 int sd(const Context& context) {

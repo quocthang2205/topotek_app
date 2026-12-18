@@ -1,5 +1,6 @@
 // Bố cục chính: nút nhanh gửi đúng lệnh, không gì tự gửi, STOP luôn thấy, bảng phủ không lọt chuột.
 #include <QAbstractButton>
+#include <QLabel>
 #include <QToolButton>
 
 #include "gui_rig.h"
@@ -107,10 +108,44 @@ TEST_CASE(focusAndCameraButtonsSendTheDocumentedFrames) {
     rig.window.findChild<QComboBox*>("cameraAWB")->setCurrentIndex(5);
     sends(rig.window.findChild<QAbstractButton*>("applyAWB"), "AWB 05");
     sends(rig.window.findChild<QAbstractButton*>("applyEVS"), "EVS 03");  // mặc định là 0 EV
+    rig.window.findChild<QComboBox*>("cameraISO")->setCurrentIndex(3);
+    sends(rig.window.findChild<QAbstractButton*>("applyISO"), "ISO 03");
     sends(rig.window.findChild<QAbstractButton*>("applyPIC"), "PIC 00");
     sends(rig.window.findChild<QAbstractButton*>("applyVID"), "VID 01");
     sends(inOverlay(rig, "cameraOverlay", "Menu"), "MNU 06");
     sends(inOverlay(rig, "cameraOverlay", "Xuống"), "MNU 02");
+}
+
+TEST_CASE(recordBarShowsRealCardAndRecordingStatesAndResets) {
+    topotek::fake::Options options;
+    options.model.noRecordFeedback = true;
+    GuiRig rig(options);
+    rig.connectGimbal();
+    quick(rig, "quickRecOn")->click();
+    CHECK(test::pumpUntil([&] { return !rig.window.controller()->isBusy(); }, 8000));
+    CHECK_EQ(rig.window.findChild<QLabel*>("quickCardState")->text().toStdString(), std::string("Thẻ TF: có"));
+    CHECK_EQ(rig.window.findChild<QLabel*>("quickRecordState")->text().toStdString(), std::string("Quay: đang quay"));
+    rig.window.findChild<QPushButton*>("disconnect")->click();
+    CHECK_EQ(rig.window.findChild<QLabel*>("quickCardState")->text().toStdString(), std::string("Thẻ TF: chưa biết"));
+    CHECK_EQ(rig.window.findChild<QLabel*>("quickRecordState")->text().toStdString(), std::string("Quay: chưa biết"));
+}
+
+TEST_CASE(guiBlocksRecordAndSnapWhenGimbalReportsNoCardButSendsStop) {
+    topotek::fake::Options options;
+    options.model.noCard = true;
+    GuiRig rig(options);
+    rig.connectGimbal();
+    quick(rig, "quickRecOn")->click();
+    CHECK(test::pumpUntil([&] { return !rig.window.controller()->isBusy(); }, 8000));
+    CHECK_EQ(rig.fake.received().empty(), false);
+    CHECK(!rig.sawSince(0, "REC 01", 100));
+    CHECK_EQ(rig.window.findChild<QLabel*>("quickCardState")->text().toStdString(), std::string("Thẻ TF: không có"));
+    quick(rig, "quickSnap")->click();
+    CHECK(test::pumpUntil([&] { return !rig.window.controller()->isBusy(); }, 8000));
+    CHECK(!rig.sawSince(0, "CAP", 100));
+    const std::size_t before = rig.settledCount();
+    quick(rig, "quickRecOff")->click();
+    CHECK(rig.sawSince(before, "REC 00"));
 }
 
 TEST_CASE(jogButtonsSendPtzWhileHeldAndStopOnRelease) {

@@ -24,6 +24,14 @@ add_library(topotek-gui-lib STATIC
   connection-bar.cpp
   auto-connect.cpp
   touch-move.cpp
+  track-target.cpp
+  track-engine.cpp
+  track-control.cpp
+  track-estimator.cpp
+  track-session.cpp
+  target-tracker.cpp
+  stream-recorder.cpp
+  stream-record-button.cpp
   theme.cpp
   top-bar.cpp
   record-bar.cpp
@@ -44,6 +52,16 @@ target_include_directories(topotek-gui-lib PUBLIC .)
 target_link_libraries(topotek-gui-lib
   PUBLIC topotek::topotek Qt${QT_VERSION_MAJOR}::Widgets
   PRIVATE PkgConfig::GST)
+
+# Bám mục tiêu cần OpenCV có module tracking (contrib). Thiếu thì app vẫn chạy, chỉ khóa nút đó.
+find_package(OpenCV QUIET COMPONENTS core imgproc photo video tracking)
+if(OpenCV_FOUND)
+  target_sources(topotek-gui-lib PRIVATE view-search.cpp osd-text.cpp)
+  target_compile_definitions(topotek-gui-lib PRIVATE TOPOTEK_HAS_OPENCV)
+  target_link_libraries(topotek-gui-lib PRIVATE opencv_core opencv_imgproc opencv_photo opencv_video opencv_tracking)
+else()
+  message(STATUS "topotek-gui: target tracking disabled, needs OpenCV with the tracking module")
+endif()
 
 add_executable(topotek-gui main.cpp)
 target_link_libraries(topotek-gui PRIVATE topotek-gui-lib)

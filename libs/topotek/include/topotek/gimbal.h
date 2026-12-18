@@ -73,9 +73,18 @@ public:
     bool rate(int yawSpeed, int pitchSpeed);  // -99..99, chạy tới khi stop()
     bool motor(bool on);
     std::uint64_t motionEpoch();  // tăng sau mỗi lệnh chuyển động hoặc stop()
+    // Chỉ tăng khi có lệnh quyết định gimbal quay đi đâu: stop, rate, jog, goto, home, down90, calibrate, bám mục tiêu.
+    // Đổi chế độ yaw, bật tắt motor và lệnh thô thì không: sau các lệnh đó tốc độ của rate() có thể vẫn còn hiệu lực.
+    std::uint64_t steerEpoch();
     // Dùng khi ứng dụng sắp hủy Gimbal: mọi lệnh đang chờ trả về ngay, gotoWait/bench không gửi
     // thêm chuyển động. Không hoàn tác được. Lệnh ghi (kể cả stop) vẫn gửi bình thường.
     void abortWaits();
+
+    // Bám mục tiêu bằng chức năng có sẵn của gimbal: gimbal tự xoay theo vật cho tới stopTracking() hoặc
+    // stop(). x, y là 0..1 trên khung hình gimbal phát ra, gốc ở góc trên trái.
+    TrackResult trackPoint(double x, double y, std::optional<std::uint64_t> expectedEpoch = std::nullopt);
+    bool stopTracking();
+    std::optional<TrackingState> trackingState(Millis timeout = Millis(1200));
 
     // Lens
     bool zoom(ZoomDir direction);
@@ -104,7 +113,9 @@ public:
     bool digitalZoomStep(int camera, DzoomStep step);
     std::optional<DzoomInfo> readDigitalZoom();
     bool fog(FogMode mode, int intensity = 0);       // 0..255
+    bool iso(int level);                             // 0 tự động, 1..5 là 100..1600
     std::optional<FileFeedback> record(RecordAction action = RecordAction::Toggle, Millis wait = Millis(2000));
+    std::optional<bool> recordingState(Millis timeout = Millis(1500));
     std::optional<FileFeedback> snap(SnapKind kind = SnapKind::VisibleAndThermal, Millis wait = Millis(2000));
     SdInfo sdInfo(Millis timeout = Millis(1500));
 
@@ -140,7 +151,7 @@ private:
     bool sendRepeated(char dst, std::string_view id, std::string_view data);
     bool sendContinuous(bool& active, bool starts, char dst, std::string_view id, std::string_view data);
     bool sendMoving(std::string_view id, std::string_view data);  // chuyển động kéo dài, phải tự dừng
-    bool sendMotion(char dst, std::string_view id, std::string_view data);
+    bool sendMotion(char dst, std::string_view id, std::string_view data, bool steers = true);
     void stopActiveOutputs();
     // gimbal_io.cpp
     void ioLoop();
@@ -176,7 +187,9 @@ private:
     std::mutex motionMutex_;  // giữ cờ chuyển động khớp với thứ tự gói gửi đi
     std::condition_variable motionChanged_;
     std::uint64_t motionEpoch_ = 0;
+    std::uint64_t steerEpoch_ = 0;
     bool rateActive_ = false;
+    bool trackingActive_ = false;
     bool zoomActive_ = false;
     bool focusActive_ = false;
     bool apertureActive_ = false;

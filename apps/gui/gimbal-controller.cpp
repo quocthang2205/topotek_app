@@ -126,7 +126,7 @@ bool GimbalController::send(const QString& name, const Action& action, bool quie
     }
 }
 
-bool GimbalController::runAsync(const QString& name, const Job& job) {
+bool GimbalController::runAsync(const QString& name, const Job& job, bool quiet) {
     if (!gimbal_) {
         emit message(name + ": chưa kết nối");
         return false;
@@ -138,7 +138,7 @@ bool GimbalController::runAsync(const QString& name, const Job& job) {
     const quint64 id = ++nextJob_;
     topotek::Gimbal* gimbal = gimbal_.get();  // chỉ bị hủy sau khi mọi luồng đã join
     try {
-        jobs_[id] = std::thread([this, gimbal, id, name, job] {
+        jobs_[id] = std::thread([this, gimbal, id, name, job, quiet] {
             QString result;
             try {
                 result = job(*gimbal);
@@ -146,7 +146,7 @@ bool GimbalController::runAsync(const QString& name, const Job& job) {
                 result = failure.what();
             }
             QMetaObject::invokeMethod(
-                this, [this, id, name, result] { finishJob(id, name, result); }, Qt::QueuedConnection);
+                this, [this, id, name, result, quiet] { finishJob(id, name, result, quiet); }, Qt::QueuedConnection);
         });
     } catch (const std::exception& failure) {
         jobs_.erase(id);
@@ -157,7 +157,7 @@ bool GimbalController::runAsync(const QString& name, const Job& job) {
     return true;
 }
 
-void GimbalController::finishJob(quint64 id, const QString& name, const QString& result) {
+void GimbalController::finishJob(quint64 id, const QString& name, const QString& result, bool quiet) {
     const auto job = jobs_.find(id);
     if (job == jobs_.end()) {
         return;  // đã ngắt kết nối: kết quả cũ không còn ý nghĩa
@@ -165,7 +165,9 @@ void GimbalController::finishJob(quint64 id, const QString& name, const QString&
     job->second.join();
     jobs_.erase(job);
     running_.removeOne(name);
-    emit message(name + ": " + result);
+    if (!quiet) {
+        emit message(name + ": " + result);
+    }
     emit jobFinished(name, result);
 }
 

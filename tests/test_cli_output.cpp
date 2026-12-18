@@ -41,7 +41,7 @@ TEST_CASE(jsonOutput) {
     const auto info = rig.run({"info", "--json"});
     CHECK_EQ(info.code, 0);
     CHECK(contains(info.out, "\"vsn_D\": \"123\""));
-    CHECK(contains(info.out, "\"sd\": {\"free_mb\": 4096, \"total_mb\": 59392}}"));
+    CHECK(contains(info.out, "\"sd\": {\"card_present\": true, \"free_mb\": 4096, \"total_mb\": 59392}}"));
     const auto watch = rig.run({"watch", "0.3"});
     CHECK(contains(watch.out, "\"kind\": \"gyro\""));
     CHECK(contains(watch.out, "\"kind\": \"enc\""));

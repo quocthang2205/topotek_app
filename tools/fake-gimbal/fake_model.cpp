@@ -28,7 +28,13 @@ std::string Model::queryData(const Frame& request) const {
         return attitudeData();
     }
     if (request.id == "SDC") {
+        if (options_.noCard) {
+            return "NNNNN";
+        }
         return request.data == "01" ? "0E800" : "01000";
+    }
+    if (request.id == "TRC") {
+        return tracking_;
     }
     if (request.id == "GIA") {
         return gyroStream_ ? "01" : "00";
@@ -39,13 +45,20 @@ std::string Model::queryData(const Frame& request) const {
     static const std::map<std::string, std::string> fixed = {
         {"ZOM", "FF0F"}, {"FOC", "0032"}, {"ZMP", "142"}, {"VSN", "123"},  {"VER", "FAKE01"},
         {"ROT", "00"},   {"VID", "11"},   {"BIT", "K0"},  {"PIP", "00"},   {"IMG", "00"},
-        {"DZM", "0A14"}, {"DFG", "000"},  {"MUL", "0010"}, {"GMS", "01"},  {"REC", "00"}};
+        {"DZM", "0A14"}, {"DFG", "000"},  {"MUL", "0010"}, {"GMS", "01"}};
+    if (request.id == "REC") {
+        return recording_ ? "01" : "00";
+    }
     const auto found = fixed.find(request.id);
     return found == fixed.end() ? std::string() : found->second;
 }
 
 std::vector<std::string> Model::handle(const Frame& request) {
     if (request.rw == 'r') {
+        // Im hẳn chứ không trả lỗi, để bên hỏi phải chờ hết giờ như khi mất liên lạc thật.
+        if (request.id == "GIC" && options_.angleReplies >= 0 && ++angleQueries_ > options_.angleReplies) {
+            return {};
+        }
         if (request.id == "TMP") {
             return {buildFrame(request.dst, request.src, kNoRw, "TMP", "00000000002530")};
         }
@@ -82,13 +95,28 @@ void Model::applyWrite(const Frame& request, std::vector<std::string>& replies) 
         move(attitude_.pitch, data, 0);
     } else if (id == "GIR" || id == "GAR") {
         move(attitude_.roll, data, 0);
+    } else if (id == "GSM" && data.size() == 4) {
+        const auto speed = [&](std::size_t at) {
+            return static_cast<std::int8_t>(std::stoi(data.substr(at, 2), nullptr, 16));
+        };
+        attitude_.yaw += speed(0) * options_.rateSeconds;
+        attitude_.pitch += speed(2) * options_.rateSeconds;
     } else if (id == "PTZ" && data == "05" && !options_.frozen) {
         attitude_ = {};
     } else if (id == "GIA") {
         gyroStream_ = data == "01";
     } else if (id == "GAA") {
         encoderStream_ = data == "01";
-    } else if (id == "REC" || id == "CAP") {
+    } else if (id == "TRC") {
+        tracking_ = data == "02" ? "01" : data;
+    } else if (id == "LOC" && data.size() == 10 && tracking_ == "01") {
+        tracking_ = "02";
+    } else if (id == "REC") {
+        recording_ = data == "0A" ? !recording_ : data == "01";
+        if (!options_.noRecordFeedback) {
+            replies.push_back(answer(request, 'w', id, (recording_ ? "11" : "00") + hex8(++fileCounter_)));
+        }
+    } else if (id == "CAP") {
         replies.push_back(answer(request, 'w', id, (data == "00" ? "00" : "11") + hex8(++fileCounter_)));
     } else if (id == "LRF") {
         const bool measuring = data == "02" || data == "03";

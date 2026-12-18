@@ -41,6 +41,10 @@ std::optional<int> parseMegabytes(const std::optional<Frame>& reply) {
     return value ? std::optional<int>(static_cast<int>(*value)) : std::nullopt;
 }
 
+bool saysNoCard(const std::optional<Frame>& reply) {
+    return reply && !reply->data.empty() && reply->data.front() == 'N';
+}
+
 }  // namespace
 
 bool Gimbal::pip(int mode) {
@@ -136,6 +140,11 @@ bool Gimbal::fog(FogMode mode, int intensity) {
     return sendWrite('D', "DFG", std::to_string(static_cast<int>(mode)) + code(intensity));
 }
 
+bool Gimbal::iso(int level) {
+    requireRange(level, 0, 5, "ISO");
+    return sendWrite('D', "ISO", code(level));
+}
+
 std::optional<FileFeedback> Gimbal::record(RecordAction action, Millis wait) {
     std::optional<FileFeedback> feedback;
     exchange([&] { return sendWrite('D', "REC", code(static_cast<int>(action))); }, wait,
@@ -146,6 +155,15 @@ std::optional<FileFeedback> Gimbal::record(RecordAction action, Millis wait) {
                  return feedback.has_value();
              });
     return feedback;
+}
+
+std::optional<bool> Gimbal::recordingState(Millis timeout) {
+    const auto reply = request('D', "REC", "00", {"REC"}, 2, timeout);
+    if (!reply || reply->data.size() < 2 || reply->data[0] != '0' ||
+        (reply->data[1] != '0' && reply->data[1] != '1')) {
+        return std::nullopt;
+    }
+    return reply->data[1] == '1';
 }
 
 std::optional<FileFeedback> Gimbal::snap(SnapKind kind, Millis wait) {
@@ -162,8 +180,13 @@ std::optional<FileFeedback> Gimbal::snap(SnapKind kind, Millis wait) {
 
 SdInfo Gimbal::sdInfo(Millis timeout) {
     SdInfo info;
-    info.freeMb = parseMegabytes(request('D', "SDC", "00", {"SDC"}, 1, timeout));
-    info.totalMb = parseMegabytes(request('D', "SDC", "01", {"SDC"}, 1, timeout));
+    const auto freeReply = request('D', "SDC", "00", {"SDC"}, 1, timeout);
+    const auto totalReply = request('D', "SDC", "01", {"SDC"}, 1, timeout);
+    if (freeReply || totalReply) {
+        info.cardPresent = !(saysNoCard(freeReply) || saysNoCard(totalReply));
+    }
+    info.freeMb = parseMegabytes(freeReply);
+    info.totalMb = parseMegabytes(totalReply);
     return info;
 }
 

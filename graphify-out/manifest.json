@@ -1,0 +1,1022 @@
+{
+  "apps/cli/args.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277742,
+    "ast_hash": "40299a5eb582e34bdf88c2f0bd50f6ff",
+    "semantic_hash": "40299a5eb582e34bdf88c2f0bd50f6ff"
+  },
+  "apps/cli/args.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127777,
+    "ast_hash": "af3b262bbaf82f7782bbb1e222424e7f",
+    "semantic_hash": "af3b262bbaf82f7782bbb1e222424e7f"
+  },
+  "apps/cli/commands-attitude.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277788,
+    "ast_hash": "7bc029e63cc6d71102493a0ae5ebaa73",
+    "semantic_hash": "7bc029e63cc6d71102493a0ae5ebaa73"
+  },
+  "apps/cli/commands-image.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277797,
+    "ast_hash": "e67e21560228b9109a63d1e949fad85a",
+    "semantic_hash": "e67e21560228b9109a63d1e949fad85a"
+  },
+  "apps/cli/commands-lens.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277812,
+    "ast_hash": "a44dc5479884cd4e592dd4f73615075e",
+    "semantic_hash": "a44dc5479884cd4e592dd4f73615075e"
+  },
+  "apps/cli/commands-motion.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127782,
+    "ast_hash": "151f8a59a1d7ff33920131e77cf15c8f",
+    "semantic_hash": "151f8a59a1d7ff33920131e77cf15c8f"
+  },
+  "apps/cli/commands-sensors.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127783,
+    "ast_hash": "5db678fd3554e7d3c0901c5913c49306",
+    "semantic_hash": "5db678fd3554e7d3c0901c5913c49306"
+  },
+  "apps/cli/commands-system.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277845,
+    "ast_hash": "5a192650e0cc178198b83ebf407cb983",
+    "semantic_hash": "5a192650e0cc178198b83ebf407cb983"
+  },
+  "apps/cli/connection.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277854,
+    "ast_hash": "5fd106e58a5531ec568935016da228d0",
+    "semantic_hash": "5fd106e58a5531ec568935016da228d0"
+  },
+  "apps/cli/connection.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277864,
+    "ast_hash": "e38347a788dd0316333a7be1ed894644",
+    "semantic_hash": "e38347a788dd0316333a7be1ed894644"
+  },
+  "apps/cli/context.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277878,
+    "ast_hash": "a9711fdc95e6ba725b35ec10d0acccbd",
+    "semantic_hash": "a9711fdc95e6ba725b35ec10d0acccbd"
+  },
+  "apps/cli/context.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127789,
+    "ast_hash": "d5451be697e556754da843813aa3399b",
+    "semantic_hash": "d5451be697e556754da843813aa3399b"
+  },
+  "apps/cli/frame-listener.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.12779,
+    "ast_hash": "e6f3699470c116e98c62a1794bd8028f",
+    "semantic_hash": "e6f3699470c116e98c62a1794bd8028f"
+  },
+  "apps/cli/interrupt.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277912,
+    "ast_hash": "c3df00336a978115ba839eef454e6892",
+    "semantic_hash": "c3df00336a978115ba839eef454e6892"
+  },
+  "apps/cli/interrupt.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277924,
+    "ast_hash": "9d62d420acdff5e5b3cbd6e590b39789",
+    "semantic_hash": "9d62d420acdff5e5b3cbd6e590b39789"
+  },
+  "apps/cli/main.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277933,
+    "ast_hash": "b74021daf6ed3b77e741f7b8d081c1e7",
+    "semantic_hash": "b74021daf6ed3b77e741f7b8d081c1e7"
+  },
+  "apps/cli/output.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277945,
+    "ast_hash": "07201805095e4cd3795ded5a5c0e3e94",
+    "semantic_hash": "07201805095e4cd3795ded5a5c0e3e94"
+  },
+  "apps/cli/output.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277955,
+    "ast_hash": "086174bc0c68fa1d0257c11d3e8c7117",
+    "semantic_hash": "086174bc0c68fa1d0257c11d3e8c7117"
+  },
+  "apps/cli/packet-io.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277964,
+    "ast_hash": "1d0fd022b3117caf4c34d159d6af3f6f",
+    "semantic_hash": "1d0fd022b3117caf4c34d159d6af3f6f"
+  },
+  "apps/cli/packet-io.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277978,
+    "ast_hash": "49b89c483a84a8df6ce59bdc5d7db0c4",
+    "semantic_hash": "49b89c483a84a8df6ce59bdc5d7db0c4"
+  },
+  "apps/gui/auto-connect.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277986,
+    "ast_hash": "053c6294b30a7e2dfed644901e74f07c",
+    "semantic_hash": "053c6294b30a7e2dfed644901e74f07c"
+  },
+  "apps/gui/auto-connect.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1277995,
+    "ast_hash": "1ce067c6722282194a854e35c9a77caf",
+    "semantic_hash": "1ce067c6722282194a854e35c9a77caf"
+  },
+  "apps/gui/bar-widgets.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278026,
+    "ast_hash": "1280337bdbf7a1fbc6a98ae82b7b8b9e",
+    "semantic_hash": "1280337bdbf7a1fbc6a98ae82b7b8b9e"
+  },
+  "apps/gui/camera-overlays.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278036,
+    "ast_hash": "29c91c7ea550707fc7a081c780433a4d",
+    "semantic_hash": "29c91c7ea550707fc7a081c780433a4d"
+  },
+  "apps/gui/camera-overlays.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278048,
+    "ast_hash": "0523550257a7122a2843a4cb2b1c4750",
+    "semantic_hash": "0523550257a7122a2843a4cb2b1c4750"
+  },
+  "apps/gui/connection-bar.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127806,
+    "ast_hash": "88aa5596a0a90721134b5c7f75e66d8d",
+    "semantic_hash": "88aa5596a0a90721134b5c7f75e66d8d"
+  },
+  "apps/gui/connection-bar.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127807,
+    "ast_hash": "9ab8fec32cbbb6789cedf70841bac8b3",
+    "semantic_hash": "9ab8fec32cbbb6789cedf70841bac8b3"
+  },
+  "apps/gui/control-bar.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127808,
+    "ast_hash": "2902087c04106bfe27f71043b3ef701a",
+    "semantic_hash": "2902087c04106bfe27f71043b3ef701a"
+  },
+  "apps/gui/gimbal-controller.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278093,
+    "ast_hash": "b0bf1e39552908cdb508d2a037dba742",
+    "semantic_hash": "b0bf1e39552908cdb508d2a037dba742"
+  },
+  "apps/gui/gimbal-controller.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278102,
+    "ast_hash": "3a9b46e481d7903fa0a4d9d95cb6d046",
+    "semantic_hash": "3a9b46e481d7903fa0a4d9d95cb6d046"
+  },
+  "apps/gui/hold-button.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278114,
+    "ast_hash": "57e0d1b98ee12410076218fcca6781f4",
+    "semantic_hash": "57e0d1b98ee12410076218fcca6781f4"
+  },
+  "apps/gui/hold-button.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278124,
+    "ast_hash": "278baff861f8df3682f4e485a0fc6baf",
+    "semantic_hash": "278baff861f8df3682f4e485a0fc6baf"
+  },
+  "apps/gui/joystick.cpp": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278133,
+    "ast_hash": "b86bbb4d7eb02ae00a635f5ecb3503d7",
+    "semantic_hash": "b86bbb4d7eb02ae00a635f5ecb3503d7"
+  },
+  "apps/gui/joystick.h": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1278143,
+    "ast_hash": "3e0a5a4f83b060df25c8dd5ee0c6309f",
+    "semantic_hash": "3e0a5a4f83b060df25c8dd5ee0c6309f"
+  },
+  "apps/gui/main-window.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278155,
+    "ast_hash": "eb725a316a7854cf414dce9697f1eba0",
+    "semantic_hash": "eb725a316a7854cf414dce9697f1eba0"
+  },
+  "apps/gui/main-window.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278164,
+    "ast_hash": "379df1c52d05fbcc9d53b52aa3a1910e",
+    "semantic_hash": "379df1c52d05fbcc9d53b52aa3a1910e"
+  },
+  "apps/gui/main.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278174,
+    "ast_hash": "91146330f07af95823b7c7294373ce95",
+    "semantic_hash": "91146330f07af95823b7c7294373ce95"
+  },
+  "apps/gui/model-features.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278186,
+    "ast_hash": "1c68a1be85908113da4c2b22fb5d4cb6",
+    "semantic_hash": "1c68a1be85908113da4c2b22fb5d4cb6"
+  },
+  "apps/gui/overlay.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278195,
+    "ast_hash": "aeb2810dd4764827fc271d25b4600245",
+    "semantic_hash": "aeb2810dd4764827fc271d25b4600245"
+  },
+  "apps/gui/panels/capture-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278205,
+    "ast_hash": "336c28c0ead291cb0e57cdbd48b81a62",
+    "semantic_hash": "336c28c0ead291cb0e57cdbd48b81a62"
+  },
+  "apps/gui/panels/diagnostics-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278217,
+    "ast_hash": "53c0fbdf361a10c38e3daca8c61f6f6d",
+    "semantic_hash": "53c0fbdf361a10c38e3daca8c61f6f6d"
+  },
+  "apps/gui/panels/gimbal-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278226,
+    "ast_hash": "f070ac85130b0ed91cd91d0e265f8d6b",
+    "semantic_hash": "f070ac85130b0ed91cd91d0e265f8d6b"
+  },
+  "apps/gui/panels/image-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278236,
+    "ast_hash": "c1c4b1779362072a708ebe6884e35db0",
+    "semantic_hash": "c1c4b1779362072a708ebe6884e35db0"
+  },
+  "apps/gui/panels/lens-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278253,
+    "ast_hash": "ecc3da9e98c6ef951c88326ec1ddfe8a",
+    "semantic_hash": "ecc3da9e98c6ef951c88326ec1ddfe8a"
+  },
+  "apps/gui/panels/nav-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278262,
+    "ast_hash": "ccbee4489a4faff1c3e73b86d82a8ad8",
+    "semantic_hash": "ccbee4489a4faff1c3e73b86d82a8ad8"
+  },
+  "apps/gui/panels/panel-base.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127827,
+    "ast_hash": "653a6638593abe633f84867df99e7fdb",
+    "semantic_hash": "653a6638593abe633f84867df99e7fdb"
+  },
+  "apps/gui/panels/panel-base.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127828,
+    "ast_hash": "2602d784fb0b8e48a1dbcc157050a9df",
+    "semantic_hash": "2602d784fb0b8e48a1dbcc157050a9df"
+  },
+  "apps/gui/panels/panels.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127829,
+    "ast_hash": "3156ab197e94ae95c9c631d446adabb1",
+    "semantic_hash": "3156ab197e94ae95c9c631d446adabb1"
+  },
+  "apps/gui/panels/thermal-laser-panel.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.12783,
+    "ast_hash": "c8b46655925acc41cee9b59b009fed64",
+    "semantic_hash": "c8b46655925acc41cee9b59b009fed64"
+  },
+  "apps/gui/record-bar.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127831,
+    "ast_hash": "873c1115a163ab656a8fa35ba52ba7b9",
+    "semantic_hash": "873c1115a163ab656a8fa35ba52ba7b9"
+  },
+  "apps/gui/rtsp-setup-url.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278322,
+    "ast_hash": "69377bfd3db2cfe5ae269a6281e07f7b",
+    "semantic_hash": "69377bfd3db2cfe5ae269a6281e07f7b"
+  },
+  "apps/gui/rtsp-setup-url.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278331,
+    "ast_hash": "41baca0b79d5beb85df2cdd71c0e91a6",
+    "semantic_hash": "41baca0b79d5beb85df2cdd71c0e91a6"
+  },
+  "apps/gui/side-bars.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278338,
+    "ast_hash": "5efb91765f88dedfde6f80e875fb0e67",
+    "semantic_hash": "5efb91765f88dedfde6f80e875fb0e67"
+  },
+  "apps/gui/signal-watcher.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127835,
+    "ast_hash": "46155ab8c5cb342ec16e5f7de893c729",
+    "semantic_hash": "46155ab8c5cb342ec16e5f7de893c729"
+  },
+  "apps/gui/signal-watcher.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278362,
+    "ast_hash": "db30340333573412e8ea791025093642",
+    "semantic_hash": "db30340333573412e8ea791025093642"
+  },
+  "apps/gui/theme.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278372,
+    "ast_hash": "325b4793909fd5130cda3ae80f148a8a",
+    "semantic_hash": "325b4793909fd5130cda3ae80f148a8a"
+  },
+  "apps/gui/theme.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278381,
+    "ast_hash": "c2afa75f930da9a5ee4c06b9eafc45f8",
+    "semantic_hash": "c2afa75f930da9a5ee4c06b9eafc45f8"
+  },
+  "apps/gui/top-bar.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127839,
+    "ast_hash": "6cef52e9b001eb2408215a28405ff4f7",
+    "semantic_hash": "6cef52e9b001eb2408215a28405ff4f7"
+  },
+  "apps/gui/top-bar.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.12784,
+    "ast_hash": "16cf6ed3e6bb24432a20a61ca8bf89fb",
+    "semantic_hash": "16cf6ed3e6bb24432a20a61ca8bf89fb"
+  },
+  "apps/gui/touch-move.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127841,
+    "ast_hash": "0c46a6d73175e090e5cdf9708d4a4c39",
+    "semantic_hash": "0c46a6d73175e090e5cdf9708d4a4c39"
+  },
+  "apps/gui/touch-move.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127842,
+    "ast_hash": "3eeedb10645a40d5219f21e9b7024023",
+    "semantic_hash": "3eeedb10645a40d5219f21e9b7024023"
+  },
+  "apps/gui/video-pipeline.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278431,
+    "ast_hash": "a16724e51f0a6dc983e2713a336640b3",
+    "semantic_hash": "a16724e51f0a6dc983e2713a336640b3"
+  },
+  "apps/gui/video-pipeline.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127844,
+    "ast_hash": "a1b679eb3f7e8f76ebb7598980ac80df",
+    "semantic_hash": "a1b679eb3f7e8f76ebb7598980ac80df"
+  },
+  "apps/gui/video-widget.cpp": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127845,
+    "ast_hash": "fe0072591c495bfc11fa784ef02cec37",
+    "semantic_hash": "fe0072591c495bfc11fa784ef02cec37"
+  },
+  "apps/gui/video-widget.h": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.1278462,
+    "ast_hash": "44c983884c44646529b2d67f4a9fee75",
+    "semantic_hash": "44c983884c44646529b2d67f4a9fee75"
+  },
+  "libs/topotek/include/topotek/codec.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278472,
+    "ast_hash": "1651358d99e27636d2c25e23668900ec",
+    "semantic_hash": "1651358d99e27636d2c25e23668900ec"
+  },
+  "libs/topotek/include/topotek/gimbal.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278481,
+    "ast_hash": "100144330ba939bf888cdefb381f38eb",
+    "semantic_hash": "100144330ba939bf888cdefb381f38eb"
+  },
+  "libs/topotek/include/topotek/limits.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278496,
+    "ast_hash": "8d779c73fd7e4328420fb33b3391465b",
+    "semantic_hash": "8d779c73fd7e4328420fb33b3391465b"
+  },
+  "libs/topotek/include/topotek/packet.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278505,
+    "ast_hash": "391a4b03cfc7d28f511f315b4c23efa0",
+    "semantic_hash": "391a4b03cfc7d28f511f315b4c23efa0"
+  },
+  "libs/topotek/include/topotek/selftest.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278515,
+    "ast_hash": "dd1780eb9a0fa738d1243228cfcc275a",
+    "semantic_hash": "dd1780eb9a0fa738d1243228cfcc275a"
+  },
+  "libs/topotek/include/topotek/serial_transport.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278524,
+    "ast_hash": "01dedfab380e9f559fb220186c09134d",
+    "semantic_hash": "01dedfab380e9f559fb220186c09134d"
+  },
+  "libs/topotek/include/topotek/stream_framer.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278536,
+    "ast_hash": "0b6956587d4734a51c55f4431f91b2c5",
+    "semantic_hash": "0b6956587d4734a51c55f4431f91b2c5"
+  },
+  "libs/topotek/include/topotek/transport.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278546,
+    "ast_hash": "f49b6ec7b64d067a26af713aab2ae7e4",
+    "semantic_hash": "f49b6ec7b64d067a26af713aab2ae7e4"
+  },
+  "libs/topotek/include/topotek/types.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278555,
+    "ast_hash": "c706aad60c4d03c555958035a60d0b25",
+    "semantic_hash": "c706aad60c4d03c555958035a60d0b25"
+  },
+  "libs/topotek/include/topotek/udp_transport.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278567,
+    "ast_hash": "98e4324555eca8eb5c58476646328818",
+    "semantic_hash": "98e4324555eca8eb5c58476646328818"
+  },
+  "libs/topotek/src/codec.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278577,
+    "ast_hash": "995c808b731192c5a427da1aafc21987",
+    "semantic_hash": "995c808b731192c5a427da1aafc21987"
+  },
+  "libs/topotek/src/codec_nav.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278586,
+    "ast_hash": "d29bf7c556e2c433aed9171d7faf0fc2",
+    "semantic_hash": "d29bf7c556e2c433aed9171d7faf0fc2"
+  },
+  "libs/topotek/src/decimal.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278594,
+    "ast_hash": "6c1e2be9860be685935b8350190c1cf0",
+    "semantic_hash": "6c1e2be9860be685935b8350190c1cf0"
+  },
+  "libs/topotek/src/gimbal.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278605,
+    "ast_hash": "bddd458ab2744bbba1fb4341f78b9f82",
+    "semantic_hash": "bddd458ab2744bbba1fb4341f78b9f82"
+  },
+  "libs/topotek/src/gimbal_bench.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278615,
+    "ast_hash": "bafbfc35693c97e1570379f248958e1d",
+    "semantic_hash": "bafbfc35693c97e1570379f248958e1d"
+  },
+  "libs/topotek/src/gimbal_goto_wait.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278627,
+    "ast_hash": "1e4218572773ee6c442e8a809937a6bd",
+    "semantic_hash": "1e4218572773ee6c442e8a809937a6bd"
+  },
+  "libs/topotek/src/gimbal_image.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127864,
+    "ast_hash": "636538a452a5dca6a92349d74f97f40e",
+    "semantic_hash": "636538a452a5dca6a92349d74f97f40e"
+  },
+  "libs/topotek/src/gimbal_info.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278648,
+    "ast_hash": "05f77eb6fbb748b24f62f063a854895f",
+    "semantic_hash": "05f77eb6fbb748b24f62f063a854895f"
+  },
+  "libs/topotek/src/gimbal_io.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278658,
+    "ast_hash": "87d2cc3c6c5097ab1a1baaf3be8907aa",
+    "semantic_hash": "87d2cc3c6c5097ab1a1baaf3be8907aa"
+  },
+  "libs/topotek/src/gimbal_lens.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127867,
+    "ast_hash": "cda7b16b3eaf72006a65cc377362a4aa",
+    "semantic_hash": "cda7b16b3eaf72006a65cc377362a4aa"
+  },
+  "libs/topotek/src/gimbal_motion.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127868,
+    "ast_hash": "d8afe38c21993e83f500725302da43cc",
+    "semantic_hash": "d8afe38c21993e83f500725302da43cc"
+  },
+  "libs/topotek/src/gimbal_nav.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278696,
+    "ast_hash": "f12915dde48da6baf3c3245b0cb089ca",
+    "semantic_hash": "f12915dde48da6baf3c3245b0cb089ca"
+  },
+  "libs/topotek/src/gimbal_request.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278708,
+    "ast_hash": "dca23be82e6d7ea93d89c90438f52069",
+    "semantic_hash": "dca23be82e6d7ea93d89c90438f52069"
+  },
+  "libs/topotek/src/gimbal_sensors.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278718,
+    "ast_hash": "b6ce99cb1fcd021537890090679938ce",
+    "semantic_hash": "b6ce99cb1fcd021537890090679938ce"
+  },
+  "libs/topotek/src/hex.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127873,
+    "ast_hash": "91979fa14bc1a899b63d849b0d017138",
+    "semantic_hash": "91979fa14bc1a899b63d849b0d017138"
+  },
+  "libs/topotek/src/limits.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278741,
+    "ast_hash": "8465c46d76894a5dd23b2e8d0e6f899a",
+    "semantic_hash": "8465c46d76894a5dd23b2e8d0e6f899a"
+  },
+  "libs/topotek/src/number.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127875,
+    "ast_hash": "e048d18756b502c2339de5048f47af29",
+    "semantic_hash": "e048d18756b502c2339de5048f47af29"
+  },
+  "libs/topotek/src/packet.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127876,
+    "ast_hash": "800a1f543081207c8500fd5d042015a5",
+    "semantic_hash": "800a1f543081207c8500fd5d042015a5"
+  },
+  "libs/topotek/src/packet_log_queue.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278772,
+    "ast_hash": "b8fb97defdb8415f3d05f067ced114a0",
+    "semantic_hash": "b8fb97defdb8415f3d05f067ced114a0"
+  },
+  "libs/topotek/src/packet_log_queue.h": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278782,
+    "ast_hash": "ac2454d7f55c6052bfb0fa5c91458dcd",
+    "semantic_hash": "ac2454d7f55c6052bfb0fa5c91458dcd"
+  },
+  "libs/topotek/src/selftest.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278791,
+    "ast_hash": "f26906c7ee64da1314941b55893abbca",
+    "semantic_hash": "f26906c7ee64da1314941b55893abbca"
+  },
+  "libs/topotek/src/serial_transport_posix.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.12788,
+    "ast_hash": "1f4f20c0a4eb60537aeee3ac261fbee6",
+    "semantic_hash": "1f4f20c0a4eb60537aeee3ac261fbee6"
+  },
+  "libs/topotek/src/stream_framer.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278813,
+    "ast_hash": "a95516c38bbc15e13fb486db8941b1ac",
+    "semantic_hash": "a95516c38bbc15e13fb486db8941b1ac"
+  },
+  "libs/topotek/src/udp_transport_posix.cpp": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1278822,
+    "ast_hash": "34540db149bc9fd0319a4a2c7ff40137",
+    "semantic_hash": "34540db149bc9fd0319a4a2c7ff40137"
+  },
+  "tests/cli_cases.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278832,
+    "ast_hash": "65133a4ced2eb013f18a9eb270711d24",
+    "semantic_hash": "65133a4ced2eb013f18a9eb270711d24"
+  },
+  "tests/cli_runner.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278844,
+    "ast_hash": "3610febd7f938d76223ab7385ca4c3ac",
+    "semantic_hash": "3610febd7f938d76223ab7385ca4c3ac"
+  },
+  "tests/fake_rig.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278853,
+    "ast_hash": "859b8d9a8e8edb6aff95cd37ca9e172c",
+    "semantic_hash": "859b8d9a8e8edb6aff95cd37ca9e172c"
+  },
+  "tests/fake_rtsp_camera.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278887,
+    "ast_hash": "1cefd14e10447eb25e3ebd7e0aff6c22",
+    "semantic_hash": "1cefd14e10447eb25e3ebd7e0aff6c22"
+  },
+  "tests/gui_rig.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278899,
+    "ast_hash": "8475dee612a5fff5b6ed9ac8413d1c2d",
+    "semantic_hash": "8475dee612a5fff5b6ed9ac8413d1c2d"
+  },
+  "tests/mock_transport.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278908,
+    "ast_hash": "4bea190d5d52667c29d38d72d878db11",
+    "semantic_hash": "4bea190d5d52667c29d38d72d878db11"
+  },
+  "tests/pty_rig.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127892,
+    "ast_hash": "157a9812217b2faaf57ead331cc785eb",
+    "semantic_hash": "157a9812217b2faaf57ead331cc785eb"
+  },
+  "tests/responders.h": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127893,
+    "ast_hash": "b51b628221d2ada350348850d2847a93",
+    "semantic_hash": "b51b628221d2ada350348850d2847a93"
+  },
+  "tests/test_cli_commands.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278942,
+    "ast_hash": "1db0f74be55e79ad6117fde055111aa0",
+    "semantic_hash": "1db0f74be55e79ad6117fde055111aa0"
+  },
+  "tests/test_cli_lens_image.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278956,
+    "ast_hash": "146e9c2b64d2edb7aa799aa585d71dd9",
+    "semantic_hash": "146e9c2b64d2edb7aa799aa585d71dd9"
+  },
+  "tests/test_cli_output.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278965,
+    "ast_hash": "8c7e5d948a841d5a3bb93ce37e287218",
+    "semantic_hash": "8c7e5d948a841d5a3bb93ce37e287218"
+  },
+  "tests/test_cli_safety.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278975,
+    "ast_hash": "1c908c73770456a19cfdaf6def0601e9",
+    "semantic_hash": "1c908c73770456a19cfdaf6def0601e9"
+  },
+  "tests/test_cli_serial.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278987,
+    "ast_hash": "c1dd463ceb8bf937f2a5c79aaac79a68",
+    "semantic_hash": "c1dd463ceb8bf937f2a5c79aaac79a68"
+  },
+  "tests/test_cli_stop_paths.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1278996,
+    "ast_hash": "24179634d5b9b34cc74f7cc912dc4407",
+    "semantic_hash": "24179634d5b9b34cc74f7cc912dc4407"
+  },
+  "tests/test_codec.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279006,
+    "ast_hash": "314d91e9cf994cb0e0a0c918b2fffc56",
+    "semantic_hash": "314d91e9cf994cb0e0a0c918b2fffc56"
+  },
+  "tests/test_commands_gimbal.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279018,
+    "ast_hash": "e475a9dd2f974cea01b8826e2750820c",
+    "semantic_hash": "e475a9dd2f974cea01b8826e2750820c"
+  },
+  "tests/test_commands_lens_image.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127903,
+    "ast_hash": "6216e1194f0bf9cbba0c3fce4ebe1499",
+    "semantic_hash": "6216e1194f0bf9cbba0c3fce4ebe1499"
+  },
+  "tests/test_commands_sensors_nav.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127904,
+    "ast_hash": "7983452b26dbe6ca63e636c2e9d57850",
+    "semantic_hash": "7983452b26dbe6ca63e636c2e9d57850"
+  },
+  "tests/test_gimbal.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279051,
+    "ast_hash": "1d7e18e0e78068a1dc4bfda343fab2b3",
+    "semantic_hash": "1d7e18e0e78068a1dc4bfda343fab2b3"
+  },
+  "tests/test_gimbal_cancel.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279058,
+    "ast_hash": "9dbe6ffdec615bba26b204eb8af9dbb1",
+    "semantic_hash": "9dbe6ffdec615bba26b204eb8af9dbb1"
+  },
+  "tests/test_gimbal_safety.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279068,
+    "ast_hash": "77f78563e07be7bc00346e8b9773ad6c",
+    "semantic_hash": "77f78563e07be7bc00346e8b9773ad6c"
+  },
+  "tests/test_goto_wait.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279078,
+    "ast_hash": "b67426f51e7bb2610cb43f4979b98c04",
+    "semantic_hash": "b67426f51e7bb2610cb43f4979b98c04"
+  },
+  "tests/test_gui_autoconnect.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127909,
+    "ast_hash": "f1c3d0027e2b99afdfdec11a50c6b066",
+    "semantic_hash": "f1c3d0027e2b99afdfdec11a50c6b066"
+  },
+  "tests/test_gui_hold.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279101,
+    "ast_hash": "204a38c0268483fc07a7e5bc73a4fdc6",
+    "semantic_hash": "204a38c0268483fc07a7e5bc73a4fdc6"
+  },
+  "tests/test_gui_joystick.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127911,
+    "ast_hash": "07987ad3b3dd8117eddd431b870a374d",
+    "semantic_hash": "07987ad3b3dd8117eddd431b870a374d"
+  },
+  "tests/test_gui_layout.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279123,
+    "ast_hash": "0bc2bcc20de4e5f58f00101fa6021b6e",
+    "semantic_hash": "0bc2bcc20de4e5f58f00101fa6021b6e"
+  },
+  "tests/test_gui_panels.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279132,
+    "ast_hash": "9e87582eb8f88ba22187c686ff013611",
+    "semantic_hash": "9e87582eb8f88ba22187c686ff013611"
+  },
+  "tests/test_gui_rtsp.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279156,
+    "ast_hash": "00fa5e8964db0747a3dfc42a1061f5a1",
+    "semantic_hash": "00fa5e8964db0747a3dfc42a1061f5a1"
+  },
+  "tests/test_gui_safety.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279166,
+    "ast_hash": "0abdc82383a96525d21dd2fcafd79c83",
+    "semantic_hash": "0abdc82383a96525d21dd2fcafd79c83"
+  },
+  "tests/test_gui_serial.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279175,
+    "ast_hash": "d631bf87fe179b16cd36fa23b0c13321",
+    "semantic_hash": "d631bf87fe179b16cd36fa23b0c13321"
+  },
+  "tests/test_gui_stop.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279197,
+    "ast_hash": "5a49fb71a08f77ff2195af77099b9936",
+    "semantic_hash": "5a49fb71a08f77ff2195af77099b9936"
+  },
+  "tests/test_gui_touch_move.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279206,
+    "ast_hash": "b96e718e8e9bf7f2722878fa62da89f0",
+    "semantic_hash": "b96e718e8e9bf7f2722878fa62da89f0"
+  },
+  "tests/test_gui_video.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279216,
+    "ast_hash": "019a6f124e0901a303bfd0180575dbcf",
+    "semantic_hash": "019a6f124e0901a303bfd0180575dbcf"
+  },
+  "tests/test_limits.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279228,
+    "ast_hash": "807d69d57504bc33412ab5bb2a5b5604",
+    "semantic_hash": "807d69d57504bc33412ab5bb2a5b5604"
+  },
+  "tests/test_main.cpp": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279237,
+    "ast_hash": "3eee6e479ab922e66303d6d05c4a0eef",
+    "semantic_hash": "3eee6e479ab922e66303d6d05c4a0eef"
+  },
+  "tests/test_packet.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279247,
+    "ast_hash": "da0a6de1a4d304d1b065f0e2af610bf8",
+    "semantic_hash": "da0a6de1a4d304d1b065f0e2af610bf8"
+  },
+  "tests/test_real_replies.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279259,
+    "ast_hash": "dc3da018ebec39463d34bce309f1955d",
+    "semantic_hash": "dc3da018ebec39463d34bce309f1955d"
+  },
+  "tests/test_reply_matching.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279268,
+    "ast_hash": "214672a8b0733cab0e79e2a9b7fb46c8",
+    "semantic_hash": "214672a8b0733cab0e79e2a9b7fb46c8"
+  },
+  "tests/test_serial.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279278,
+    "ast_hash": "3aed36570e68592233037f203673a69d",
+    "semantic_hash": "3aed36570e68592233037f203673a69d"
+  },
+  "tests/test_stop_paths.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279285,
+    "ast_hash": "1c0e8a1d083b554afd3f0481e88f43a6",
+    "semantic_hash": "1c0e8a1d083b554afd3f0481e88f43a6"
+  },
+  "tests/test_stream_framer.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279297,
+    "ast_hash": "96da1ebad3e09e235ffdeed99ed3ad23",
+    "semantic_hash": "96da1ebad3e09e235ffdeed99ed3ad23"
+  },
+  "tests/test_support.h": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279306,
+    "ast_hash": "6bf7022fdd843c09f48c575ea657feab",
+    "semantic_hash": "6bf7022fdd843c09f48c575ea657feab"
+  },
+  "tests/test_udp.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279318,
+    "ast_hash": "659e0942f7166c86f8fcca47345109b4",
+    "semantic_hash": "659e0942f7166c86f8fcca47345109b4"
+  },
+  "tests/wait_until.h": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.127933,
+    "ast_hash": "d92ec442cceb60dc6b24ef32833e2309",
+    "semantic_hash": "d92ec442cceb60dc6b24ef32833e2309"
+  },
+  "tools/fake-gimbal/fake_gimbal.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279342,
+    "ast_hash": "08cbdf907df4983503dcc53d88171016",
+    "semantic_hash": "08cbdf907df4983503dcc53d88171016"
+  },
+  "tools/fake-gimbal/fake_gimbal.h": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279352,
+    "ast_hash": "20317162f57d6f278c60f24658cbf2f1",
+    "semantic_hash": "20317162f57d6f278c60f24658cbf2f1"
+  },
+  "tools/fake-gimbal/fake_model.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.127936,
+    "ast_hash": "f338873045d331255de7a5016db034f3",
+    "semantic_hash": "f338873045d331255de7a5016db034f3"
+  },
+  "tools/fake-gimbal/fake_model.h": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.127937,
+    "ast_hash": "ab096b20f31d866bac87267a5a92ee04",
+    "semantic_hash": "ab096b20f31d866bac87267a5a92ee04"
+  },
+  "tools/fake-gimbal/main.cpp": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.127938,
+    "ast_hash": "f6c4426a2055adaac03900705615cb15",
+    "semantic_hash": "f6c4426a2055adaac03900705615cb15"
+  },
+  "tools/read-only-probe/read_only_probe.py": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.127939,
+    "ast_hash": "5a0574833ec5aa087bdacaad4fd9f8d5",
+    "semantic_hash": "5a0574833ec5aa087bdacaad4fd9f8d5"
+  },
+  "CMakeLists.txt": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127941,
+    "ast_hash": "c33cfc1812c4142dd3dd8b7d4c935e6f",
+    "semantic_hash": "c33cfc1812c4142dd3dd8b7d4c935e6f"
+  },
+  "README.md": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1279418,
+    "ast_hash": "234b2a1c960b447f9992492c30c23be6",
+    "semantic_hash": "234b2a1c960b447f9992492c30c23be6"
+  },
+  "apps/cli/CMakeLists.txt": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.1279428,
+    "ast_hash": "30a26064b6c4a376e42801cc12d2b7c3",
+    "semantic_hash": "30a26064b6c4a376e42801cc12d2b7c3"
+  },
+  "apps/gui/CMakeLists.txt": {
+    "mtime": 1797214103.682709,
+    "seen": 1797344081.127944,
+    "ast_hash": "1b8bafb15aa3e4f818aa791c7f4afb1c",
+    "semantic_hash": "1b8bafb15aa3e4f818aa791c7f4afb1c"
+  },
+  "docs/hardware-verification.md": {
+    "mtime": 1797214103.683709,
+    "seen": 1797344081.127945,
+    "ast_hash": "d9cf7b2a69ff43792ebcd2636463be19",
+    "semantic_hash": "d9cf7b2a69ff43792ebcd2636463be19"
+  },
+  "docs/reference/kht30b-7b5a3f1.py.txt": {
+    "mtime": 1797214103.6887093,
+    "seen": 1797344081.127946,
+    "ast_hash": "89ecfda29e4a997149e10f5fd32eac43",
+    "semantic_hash": "89ecfda29e4a997149e10f5fd32eac43"
+  },
+  "docs/reference/kht30b-license.txt": {
+    "mtime": 1797214103.6887093,
+    "seen": 1797344081.127947,
+    "ast_hash": "68c0872fc7f879e6a0f774ff0e8e8ec9",
+    "semantic_hash": "68c0872fc7f879e6a0f774ff0e8e8ec9"
+  },
+  "libs/topotek/CMakeLists.txt": {
+    "mtime": 1797214103.6887093,
+    "seen": 1797344081.127948,
+    "ast_hash": "09d26e66373862bbf15181f9d90cc519",
+    "semantic_hash": "09d26e66373862bbf15181f9d90cc519"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-01-scope-and-project-skeleton.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127949,
+    "ast_hash": "977653eb69dcfbe3180f22f17dc7d7b8",
+    "semantic_hash": "977653eb69dcfbe3180f22f17dc7d7b8"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-02-protocol-core.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279502,
+    "ast_hash": "2da1f6f670ddf6cfd6ebca36af3610dc",
+    "semantic_hash": "2da1f6f670ddf6cfd6ebca36af3610dc"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-03-transport-device-layer-and-fake-gimbal.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279511,
+    "ast_hash": "d92d0b8f9987f7c335c524fbba3350c9",
+    "semantic_hash": "d92d0b8f9987f7c335c524fbba3350c9"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-04-cli-parity.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.127952,
+    "ast_hash": "df8b1b06d1d5a5bac3d34077bb5394fa",
+    "semantic_hash": "df8b1b06d1d5a5bac3d34077bb5394fa"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-05-hardware-verification.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279533,
+    "ast_hash": "c49506719530ded468926342eb5e1b43",
+    "semantic_hash": "c49506719530ded468926342eb5e1b43"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-06-qt-gui-and-rtsp-video.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279545,
+    "ast_hash": "14db431da382d1a2d953ee00fdc5e0a2",
+    "semantic_hash": "14db431da382d1a2d953ee00fdc5e0a2"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/phase-07-uart-and-packaging.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279554,
+    "ast_hash": "13aab5538a255cc60b95315e2f8ec1f0",
+    "semantic_hash": "13aab5538a255cc60b95315e2f8ec1f0"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/plan.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279564,
+    "ast_hash": "6072ce9a77c874fc93bd801e7c7c5a9f",
+    "semantic_hash": "6072ce9a77c874fc93bd801e7c7c5a9f"
+  },
+  "plans/261212-2232-topotek-cpp-gimbal-app/research/command-inventory.md": {
+    "mtime": 1797214103.6897092,
+    "seen": 1797344081.1279578,
+    "ast_hash": "64e50130155098f8144a317162040530",
+    "semantic_hash": "64e50130155098f8144a317162040530"
+  },
+  "plans/261213-2135-touch-to-move/plan.md": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279585,
+    "ast_hash": "81d933462aed5959e9c9adb7ac470295",
+    "semantic_hash": "81d933462aed5959e9c9adb7ac470295"
+  },
+  "plans/reports/from-tester-to-lead-261213-1509-topotek-test-run-report.md": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.1279597,
+    "ast_hash": "167034ca733d9dc65db6976b96879162",
+    "semantic_hash": "167034ca733d9dc65db6976b96879162"
+  },
+  "tests/CMakeLists.txt": {
+    "mtime": 1797214103.6907094,
+    "seen": 1797344081.127961,
+    "ast_hash": "f799926ec689065e69c7fe3f9418673e",
+    "semantic_hash": "f799926ec689065e69c7fe3f9418673e"
+  },
+  "tools/fake-gimbal/CMakeLists.txt": {
+    "mtime": 1797214103.6917093,
+    "seen": 1797344081.1279619,
+    "ast_hash": "88330a086650303118b767dd7a584d91",
+    "semantic_hash": "88330a086650303118b767dd7a584d91"
+  }
+}

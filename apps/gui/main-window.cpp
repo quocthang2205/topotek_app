@@ -5,6 +5,7 @@
 #include <QCheckBox>
 #include <QCloseEvent>
 #include <QComboBox>
+#include <QDoubleSpinBox>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -23,8 +24,10 @@
 #include "model-features.h"
 #include "panels/panels.h"
 #include "side-bars.h"
+#include "stream-record-button.h"
 #include "top-bar.h"
 #include "touch-move.h"
+#include "track-target.h"
 
 namespace {
 
@@ -94,6 +97,18 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), controller_(new G
                                   control.pad->findChild<QCheckBox*>("invertYaw"),
                                   control.pad->findChild<QCheckBox*>("invertPitch")),
                     0, 0, Qt::AlignLeft | Qt::AlignTop);
+    over->addWidget(makeTrackTarget(controller_, video_, videoArea->findChild<QPushButton*>("trackTarget"),
+                                    control.pad->findChild<QCheckBox*>("invertYaw"),
+                                    control.pad->findChild<QCheckBox*>("invertPitch")),
+                    0, 0, Qt::AlignLeft | Qt::AlignTop);
+    // Cùng một ống kính: sửa ở bảng này thì bảng kia phải theo.
+    for (const auto& [a, b] : {std::pair{"touchFov", "trackFov"}, std::pair{"touchZoom", "trackZoom"}}) {
+        auto* one = video_->findChild<QDoubleSpinBox*>(a);
+        auto* two = video_->findChild<QDoubleSpinBox*>(b);
+        const auto changed = QOverload<double>::of(&QDoubleSpinBox::valueChanged);
+        connect(one, changed, two, &QDoubleSpinBox::setValue);
+        connect(two, changed, one, &QDoubleSpinBox::setValue);
+    }
 
     auto* stage = new QHBoxLayout;
     stage->addWidget(recordBar);
@@ -180,7 +195,19 @@ QWidget* MainWindow::buildVideoArea() {
     touch->setCheckable(true);
     touch->setToolTip("Bật rồi chạm một điểm trên hình: gimbal xoay để điểm đó về giữa. STOP để hủy.");
     row->addWidget(touch);
+    auto* track = namedButton("trackTarget", "Bám mục tiêu");
+    track->setCheckable(true);
+    track->setToolTip("Bật rồi chạm vào vật: app bám vật trong video và quay gimbal theo. STOP để dừng.");
+    row->addWidget(track);
+    // Một lần chạm chỉ được có một nghĩa.
+    connect(touch, &QPushButton::toggled, track, [track](bool on) { if (on) track->setChecked(false); });
+    connect(track, &QPushButton::toggled, touch, [touch](bool on) { if (on) touch->setChecked(false); });
+    auto* record = namedButton("recordStream", "Ghi stream");
+    record->setCheckable(true);
+    record->setToolTip("Ghi video đang nhận (kèm chữ OSD của camera) ra file .mkv trên máy tính. Không cần thẻ nhớ.");
+    row->addWidget(record);
     layout->addLayout(row);
+    installStreamRecord(record, video_->pipeline(), controller_);
     connect(flip, &QPushButton::toggled, video_, &VideoWidget::setFlipped);
     connect(high, &QPushButton::clicked, this, [this] { startVideo(0); });
     connect(low, &QPushButton::clicked, this, [this] { startVideo(1); });

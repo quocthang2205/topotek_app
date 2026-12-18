@@ -25,7 +25,71 @@ std::vector<std::string> sentOnDestroy(const std::function<void(Gimbal&)>& use) 
 std::vector<std::string> thrice(const std::string& body) {
     return test::packets({body, body, body});
 }
+
+void checkEpochs(Gimbal& gimbal, std::uint64_t motion, std::uint64_t steer,
+                 const std::function<void()>& command) {
+    const auto beforeMotion = gimbal.motionEpoch();
+    const auto beforeSteer = gimbal.steerEpoch();
+    command();
+    CHECK_EQ(gimbal.motionEpoch(), beforeMotion + motion);
+    CHECK_EQ(gimbal.steerEpoch(), beforeSteer + steer);
+}
 }  // namespace
+
+TEST_CASE(epochsSeparateSteeringFromQueriesAndOtherWrites) {
+    Rig rig;
+    // Heartbeat đọc trạng thái không được làm phiên bám tưởng nó đã bị lệnh lái khác thay thế.
+    checkEpochs(*rig, 0, 0, [&] { rig->raw("G2rPA200"); });
+    checkEpochs(*rig, 1, 0, [&] { rig->raw("D2wIMG00"); });
+    checkEpochs(*rig, 1, 0, [&] { rig->yawMode(YawMode::Follow); });
+    checkEpochs(*rig, 1, 0, [&] { rig->motor(true); });
+
+    checkEpochs(*rig, 1, 1, [&] { rig->stop(); });
+    checkEpochs(*rig, 1, 1, [&] { rig->rate(1, -1); });
+    checkEpochs(*rig, 1, 1, [&] { rig->jog(JogDir::Left); });
+    checkEpochs(*rig, 1, 1, [&] { rig->goTo(1, 2); });
+    checkEpochs(*rig, 1, 1, [&] { rig->home(); });
+    checkEpochs(*rig, 1, 1, [&] { rig->down90(); });
+    checkEpochs(*rig, 1, 1, [&] { rig->calibrate(); });
+}
+
+TEST_CASE(longRunningAndNativeTrackingCommandsChangeBothEpochs) {
+    {
+        Rig rig;
+        test::answerReads(rig, {{"TRC", "01"}});
+        checkEpochs(*rig, 1, 1, [&] { CHECK(rig->trackPoint(0.5, 0.5).sent); });
+        checkEpochs(*rig, 1, 1, [&] { CHECK(rig->stopTracking()); });
+    }
+    for (const bool bench : {false, true}) {
+        Rig rig;
+        rig.mock->failSend = true;  // Chỉ cần kiểm lệnh mở đầu; không cho bài test đợi timeout.
+        checkEpochs(*rig, 1, 1, [&] {
+            if (bench) {
+                BenchOptions options;
+                options.count = 1;
+                CHECK(rig->bench(options).aborted);
+            } else {
+                GotoWaitOptions options;
+                CHECK(rig->gotoWait(1, 2, options).sendFailed);
+            }
+        });
+    }
+}
+
+TEST_CASE(benchCountsEverySteeringCommandInSteerEpoch) {
+    Rig rig;
+    test::answerReads(rig, {{"GIC", "03E803E80000"}});  // Đích đầu tiên 10°, 10°: bench kết thúc ngay.
+    BenchOptions options;
+    options.count = 1;
+    options.homeDelay = options.settleDelay = Millis(0);
+    options.wait.pollInterval = Millis(0);
+    options.wait.attitudeTimeout = Millis(20);
+    options.wait.timeout = Millis(100);
+    const auto before = rig->steerEpoch();
+    CHECK(!rig->bench(options).aborted);
+    // Home đầu, goto và home cuối đều đổi người đang lái; phiên bám bắt đầu muộn phải thấy cả ba.
+    CHECK_EQ(rig->steerEpoch(), before + 3);
+}
 
 TEST_CASE(constructingAndDestroyingSendsNothing) {
     Rig rig;

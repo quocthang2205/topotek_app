@@ -1,5 +1,5 @@
 // Byte gửi ra: zoom, focus, aperture, zoompos, focuspos, zfp, mag, dzoom, pip, palette,
-// day, night, rec, snap, rotate, res, codec, bitrate, fog, sd.
+// day, night, ISO, rec, snap, rotate, res, codec, bitrate, fog, sd.
 #include "responders.h"
 #include "test_support.h"
 #include "wait_until.h"
@@ -129,15 +129,42 @@ TEST_CASE(recordAndSnapReadFeedback) {
     CHECK_SENT(rig, "#TPPD2wCAP02", "#TPPD2wCAP03", "#TPPD2wCAP05");
 }
 
+TEST_CASE(isoLevels) {
+    Rig rig;
+    for (int level = 0; level <= 5; ++level) {
+        CHECK(rig->iso(level));
+    }
+    CHECK_SENT(rig, "#TPPD2wISO00", "#TPPD2wISO01", "#TPPD2wISO02", "#TPPD2wISO03", "#TPPD2wISO04",
+               "#TPPD2wISO05");
+    CHECK_THROWS(rig->iso(-1));
+    CHECK_THROWS(rig->iso(6));
+    CHECK_SENT(rig, );
+}
+
 TEST_CASE(sdCardCapacity) {
     Rig rig;
     test::answerReads(rig, {{"SDC:00", "01000"}, {"SDC:01", "0E800"}});
     const auto sd = rig->sdInfo();
-    CHECK(sd.freeMb == 4096 && sd.totalMb == 59392);
+    CHECK(sd.cardPresent == true && sd.freeMb == 4096 && sd.totalMb == 59392);
     CHECK_SENT(rig, "#TPPD2rSDC00", "#TPPD2rSDC01");
     test::answerReads(rig, {{"SDC", "NNNN"}});
     const auto missing = rig->sdInfo();
-    CHECK(!missing.freeMb && !missing.totalMb);
+    CHECK(missing.cardPresent == false && !missing.freeMb && !missing.totalMb);
+
+    test::answerReads(rig, {});
+    const auto silent = rig->sdInfo(Millis(20));
+    CHECK(!silent.cardPresent && !silent.freeMb && !silent.totalMb);
+}
+
+TEST_CASE(recordingStateRejectsEchoAndReadsRealReply) {
+    Rig rig;
+    test::answerReads(rig, {{"REC", "01"}});
+    CHECK(rig->recordingState() == true);
+    CHECK_SENT(rig, "#TPPD2rREC00");
+
+    test::answerWrite(rig, "REC", {test::packet("#TPPD2rREC00")});
+    CHECK(!rig->recordingState(Millis(20)));
+    CHECK_SENT(rig, "#TPPD2rREC00");
 }
 
 TEST_CASE(sdIdenticalRepliesAreNotLostAsDuplicates) {

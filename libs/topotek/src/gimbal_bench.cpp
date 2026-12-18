@@ -57,6 +57,7 @@ BenchSummary Gimbal::bench(const BenchOptions& options,
         summary.aborted = aborted_ || (expected && motionEpoch_ != *expected);
         if (!summary.aborted) {
             epoch = ++motionEpoch_;
+            ++steerEpoch_;
             summary.aborted = !sendWrite('G', "PTZ", "05");
         }
     }
@@ -96,6 +97,7 @@ BenchSummary Gimbal::bench(const BenchOptions& options,
         std::lock_guard<std::mutex> lock(motionMutex_);
         if (motionEpoch_ == epoch) {
             ++motionEpoch_;
+            ++steerEpoch_;
             sendWrite('G', "PTZ", "05");
         }
     }

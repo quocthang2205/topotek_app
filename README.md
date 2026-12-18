@@ -1,7 +1,7 @@
 # topotek_app
 
 Thư viện C++17 điều khiển gimbal Topotek qua UDP hoặc UART, port từ `kht30b.py` (xem `NOTICE`).
-Có CLI `topotek-cli` (46 lệnh con) và GUI Qt `topotek-gui`. **Chưa kiểm điều khiển trên gimbal thật**: mọi test chạy với
+Có CLI `topotek-cli` (47 lệnh con) và GUI Qt `topotek-gui`. **Chưa kiểm điều khiển trên gimbal thật**: mọi test chạy với
 mock, fake gimbal hoặc video tổng hợp. Video: pipeline của GUI đã nhận được khung hình từ camera ở
 `192.168.144.108` (`stream=0` và `stream=1`, 2026-12-13); chưa đo độ trễ và chưa chạy lâu.
 **Đường serial chưa thử trên phần cứng**: mới chạy với pseudo-terminal và gimbal giả.
@@ -109,11 +109,48 @@ mỗi 2 s để thanh trạng thái biết gimbal còn trả lời. Không gửi
 lại. App nhớ nút này và nút `Xoay hình 180°` giữa các lần mở.
 
 Nút `Chạm để xoay` dưới video (mặc định tắt, không nhớ giữa các lần mở): chạm một điểm, app đọc góc (`GIC`) rồi gửi
-lệnh góc để điểm đó về giữa. `STOP` hủy lần chạm. Góc nhìn ngang mặc định 57° ở 1x là ước lượng từ ống kính theo trang
-bán lại, chưa đo; ô `zoom` phải nhập đúng số đang hiện trên hình. Chiều, độ chính xác trên máy thật chưa kiểm.
+lệnh góc để điểm đó về giữa. `STOP` hủy lần chạm. Góc nhìn ngang mặc định 61,5° ở 1x lấy từ trang
+bán, chưa đo; ô `zoom` phải nhập đúng số đang hiện trên hình. Chiều, độ chính xác trên máy thật chưa kiểm.
 
-Bảng `Camera`: ngày/đêm, độ phân giải ảnh và video; model đầy đủ có thêm cân bằng trắng, bù sáng EV, menu OSD (đo trên
-KHY10S90: ba lệnh này bị bỏ qua). Độ phân giải theo tài liệu hãng 2020, chưa thử; không đọc được giá trị cũ.
+Nút `Bám mục tiêu` (mặc định tắt, không nhớ giữa các lần mở): chạm vào vật, app bám vật đó trong video bằng OpenCV
+rồi gửi tốc độ quay `GSM` 10 lần/s để giữ vật ở giữa hình. Cần OpenCV có module `tracking`
+(`libopencv-dev libopencv-contrib-dev`); thiếu thì nút bị khóa, phần còn lại vẫn chạy.
+
+Cách điều khiển (mã ở `apps/gui/track-*`):
+
+1. Đọc góc gimbal (`GIC`) khoảng 10 lần/s. Mỗi khung bám được ghép với góc camera tại lúc chụp (lúc nhận trừ `độ trễ
+   hình`), ra hướng của vật trong hệ thế giới. Nhờ vậy gimbal tự quay không bị tính thành vật chạy.
+2. Lọc Kalman trên hướng đó, loại lần đo nhảy bất thường, ngoại suy về hiện tại và ước lượng vận tốc của vật.
+3. Lệnh quay = một nửa vận tốc của vật (làm trơn 3 s) + PI theo sai số hướng nhìn, có vùng chết gần giữa, giới hạn gia
+   tốc 60°/s² và độ giật 600°/s³. Nhìn gần thẳng đứng thì tốc độ yaw được giảm chấn.
+
+Mô phỏng 1 trục so với luật cũ (chưa đo trên máy thật): zoom nhập đúng thì vật chạy 10°/s bám sát hơn (sai số trung
+bình 1,6° so với 2,2°), vật đứng yên chậm hơn một chút. Zoom nhập nhỏ hơn thật từ 1,5 lần thì luật mới lắc, kém luật cũ
+rõ rệt: kiểm ô `zoom` hoặc tắt `bù vận tốc vật`.
+
+- Giữ đúng chỗ đã chạm cho tới khi chạm chỗ khác. Vật bị che hoặc ra khỏi hình: gimbal trôi theo đà tối đa khoảng 2 s
+  (chậm dần) rồi đứng chờ, thấy lại thì **tự quay bám tiếp**. Video đứng quá 0,7 s thì đứng ngay. Trong hình có vật
+  khác giống hệt thì chỉ tìm quanh chỗ cũ.
+- Kết thúc khi: `STOP`, `Dừng bám`, tắt nút, ngắt kết nối, tắt hoặc đổi luồng video, hoặc có lệnh chuyển động khác.
+- Chữ camera in đè lên hình (khoảng cách, zoom, giờ quay, thẻ nhớ) được xóa khỏi bản hình dùng để bám, vì chữ đứng yên
+  làm khung dính lại và gimbal quay mãi. Gimbal quay quá 25° mà khung không nhúc nhích thì tự dừng, phải chạm lại.
+- Không đọc được góc quá 1 s thì gimbal đứng chờ.
+- Góc đọc về đổi ngược chiều lệnh quay quá 3° thì tự dừng: bù trễ dựa vào góc này, sai chiều sẽ thành hồi tiếp dương.
+- Ô `zoom` phải nhập đúng số đang hiện trên hình (máy này không trả hệ số zoom); nhập nhỏ hơn thật thì gimbal sẽ lắc.
+- `độ trễ hình` mặc định 300 ms là ước lượng, **chưa đo**. `nhìn đón` mặc định 0 (giữ vật ở giữa).
+- Gimbal quay ngược phía vật: đánh dấu `đảo yaw` / `đảo pitch` ở Joystick.
+- Các hằng số lọc, vùng chết, gia tốc là giá trị khởi đầu, chưa hiệu chỉnh trên máy thật. Roll coi là 0.
+
+Luật điều khiển cũ đã thử trên KHY10S90 thật (2026-12-16, zoom 1x, tối đa 5 °/s) với vật đứng yên. Luật mới ở trên mới
+chạy với gimbal giả và mô phỏng, **chưa thử trên máy thật**. Không dùng lệnh bám có sẵn vì KHY10S90 (`VSN` `33k` / `M03310`,
+2026-12-16) nhận `LOC`/`TRC` nhưng không bám; thư viện vẫn giữ `trackPoint()` cho model khác.
+
+Nút `Ghi stream`: lưu luồng video đang nhận (kèm chữ OSD camera đã vẽ sẵn) vào `topotek/*.mkv` trong thư mục Videos của
+người dùng, không nén lại, không cần thẻ nhớ. Video bị ngắt thì file được đóng và phải bấm ghi lại.
+
+Bảng `Camera`: ngày/đêm, ISO, độ phân giải ảnh và video; model đầy đủ có thêm cân bằng trắng, bù sáng EV, menu OSD (đo
+trên KHY10S90: ba lệnh này bị bỏ qua). ISO và độ phân giải theo tài liệu hãng 2020, chưa thử; máy này không trả giá trị
+ISO hiện tại nên app không đọc lại được.
 
 Bố cục:
 
@@ -165,6 +202,7 @@ topotek-cli --ip 127.0.0.1 --local-port 0 --json info
 # Gimbal thật: đọc lại mục "Lệnh làm chuyển động hoặc phát laser" trước khi chạy
 topotek-cli attitude
 topotek-cli --log packets.log goto -30 10 --wait
+topotek-cli iso 400                # auto, 100, 200, 400, 800 hoặc 1600
 ```
 
 | Cờ | Ý nghĩa |
@@ -211,6 +249,8 @@ giữ chân lệnh gửi; CLI đợi log ghi xong rồi mới thoát, `Ctrl+C` v
 - `aperture less|more` và `dzoom <cam> hold-up|hold-down` nhận thêm `[sec]` (mặc định 1) rồi tự dừng.
 - `pip`, `palette` luôn gửi 2 ký tự hex (`palette 3` gửi `03`).
 - Có đọc lại sau khi ghi, có kiểm lựa chọn của `snap`, `pip`, `palette`.
+- `rec on`, `rec toggle` và `snap` đọc thẻ trước; nếu gimbal báo không có thẻ TF thì không gửi lệnh ghi/chụp.
+  `rec off` luôn được gửi. Khi REC không có phản hồi file, CLI hỏi lại trạng thái quay.
 - Gói `w` mang ID vừa được ghi trong cùng phiên (echo hoặc xác nhận của lệnh ghi) không được coi là giá trị
   đọc lại. Hỏi lại cùng một ID thì chờ hết cửa sổ lặp (50 ms) rồi mới gửi.
 - Phản hồi giống hệt câu hỏi không được coi là trả lời. Máy đã thử trả `IMG` kiểu này, nên `info` để

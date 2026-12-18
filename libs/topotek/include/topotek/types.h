@@ -85,6 +85,7 @@ struct BenchSummary {
 };
 
 struct SdInfo {
+    std::optional<bool> cardPresent;  // chỉ có giá trị khi SDC trả lời thật
     std::optional<int> freeMb;
     std::optional<int> totalMb;
 };
@@ -92,6 +93,15 @@ struct SdInfo {
 struct FileFeedback {
     bool success = false;  // phản hồi mở đầu "11"; với REC nghĩa là đang ghi
     std::uint32_t fileId = 0;
+};
+
+// Mã trạng thái gimbal trả cho TRC (theo driver ArduPilot AP_Mount_Topotek).
+enum class TrackingState { Stopped = 0, Waiting = 1, Tracking = 2, LensUnsupported = 4 };
+
+struct TrackResult {
+    bool sent = false;
+    bool cancelled = false;               // có stop() hay lệnh chuyển động khác chen vào
+    std::optional<TrackingState> before;  // nullopt: gimbal không trả lời nên không gửi lệnh bám
 };
 
 struct LrfResult {

@@ -20,6 +20,11 @@ int palette(const Context& context) {
 int day(const Context& context) { return sentCode(context.gimbal.day()); }
 int night(const Context& context) { return sentCode(context.gimbal.night()); }
 
+int iso(const Context& context) {
+    const auto level = parseChoice(context.args.text(0), "level", {"auto", "100", "200", "400", "800", "1600"});
+    return sentCode(context.gimbal.iso(static_cast<int>(level)));
+}
+
 // REC và CAP: gimbal tự gửi phản hồi kèm số file.
 int printFeedback(const Context& context, const std::optional<topotek::FileFeedback>& feedback,
                   const char* successKey) {
@@ -38,13 +43,33 @@ int record(const Context& context) {
     using topotek::RecordAction;
     constexpr RecordAction kActions[] = {RecordAction::Stop, RecordAction::Start, RecordAction::Toggle};
     const auto index = parseChoice(context.args.text(0, "toggle"), "v", {"off", "on", "toggle"});
+    if (index != 0) {
+        const auto sd = context.gimbal.sdInfo(context.wait(topotek::Millis(1500)));
+        if (sd.cardPresent == false) {
+            Value value = Value::object();
+            context.print(value.add("card_present", false).add("note", "gimbal reports no TF card"));
+            return kFailed;
+        }
+    }
     const auto feedback = context.gimbal.record(kActions[index], context.wait(topotek::Millis(2000)));
-    const int code = printFeedback(context, feedback, "recording");
+    if (!feedback) {
+        const auto state = context.gimbal.recordingState(context.wait(topotek::Millis(1500)));
+        Value value = Value::object();
+        value.add("feedback", Value()).add("recording", state);
+        if (!state) {
+            value.add("note", "no file reply; recording state could not be read");
+        } else {
+            value.add("note", *state ? "gimbal reports recording" : "gimbal reports not recording");
+        }
+        context.print(value);
+        return state && (index == 2 || *state == (index == 1)) ? kOk : kFailed;
+    }
+    const int result = printFeedback(context, feedback, "recording");
     // Máy báo trạng thái ngược với yêu cầu thì lệnh không thành công.
     if (feedback && index != 2 && feedback->success != (index == 1)) {
         return kFailed;
     }
-    return code;
+    return result;
 }
 
 int snap(const Context& context) {
@@ -52,6 +77,12 @@ int snap(const Context& context) {
     using topotek::SnapKind;
     constexpr SnapKind kKinds[] = {SnapKind::VisibleAndThermal, SnapKind::Visible, SnapKind::Thermal,
                                    SnapKind::WithTemperature};
+    const auto sd = context.gimbal.sdInfo(context.wait(topotek::Millis(1500)));
+    if (sd.cardPresent == false) {
+        Value value = Value::object();
+        context.print(value.add("card_present", false).add("note", "gimbal reports no TF card"));
+        return kFailed;
+    }
     const auto feedback = context.gimbal.snap(kKinds[index], context.wait(topotek::Millis(2000)));
     const int code = printFeedback(context, feedback, "ok");
     return feedback && !feedback->success ? kFailed : code;
@@ -105,6 +136,7 @@ std::vector<Command> imageCommands() {
         {"palette", "[v=0A]", 0, 1, {}, palette},
         {"day", "", 0, 0, {}, day},
         {"night", "", 0, 0, {}, night},
+        {"iso", "auto|100|200|400|800|1600", 1, 1, {}, iso},
         {"rec", "[on|off|toggle]", 0, 1, {}, record},
         {"snap", "[1|2|3|5]", 0, 1, {}, snap},
         {"rotate", "0|180", 1, 1, {}, rotate},

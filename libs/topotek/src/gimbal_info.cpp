@@ -58,9 +58,11 @@ bool Gimbal::raw(std::string_view text) {
     body += checksum(body);
     bool sent = false;
     {
-        // Lệnh thô có thể là lệnh chuyển động: hủy gotoWait đang chạy.
+        // Lệnh thô có thể là lệnh chuyển động: hủy gotoWait đang chạy. Gói đọc ("G2rPA200") thì không: app gửi nó đều
+        // đặn để hỏi trạng thái, coi nó là chuyển động sẽ hủy nhầm mọi thứ đang chạy.
+        const bool reads = text.size() > 2 && text[2] == 'r';
         std::lock_guard<std::mutex> lock(motionMutex_);
-        ++motionEpoch_;
+        motionEpoch_ += reads ? 0 : 1;
         sent = sendPacket(body);
     }
     motionChanged_.notify_all();

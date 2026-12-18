@@ -29,14 +29,17 @@ public:
     QString linkName() const { return linkName_; }  // "UDP" hoặc "serial"
     void disconnectDevice();  // dừng mọi nút giữ, gửi stop, đợi luồng phụ rồi mới hủy
     bool isConnected() const { return gimbal_ != nullptr; }
+    bool isRunning(const QString& name) const { return running_.contains(name); }
     bool isBusy() const { return !running_.isEmpty(); }  // còn lệnh chờ đang chạy
 
     // quiet: chỉ ghi thông báo khi lỗi, cho lệnh gửi liên tục theo chuột.
     bool send(const QString& name, const Action& action, bool quiet = false);
-    bool runAsync(const QString& name, const Job& job);  // từ chối nếu `name` đang chạy
+    // Từ chối nếu `name` đang chạy. quiet: chỉ phát jobFinished, cho lệnh hỏi định kỳ.
+    bool runAsync(const QString& name, const Job& job, bool quiet = false);
     void stopAll();                                      // nút STOP
 
     std::uint64_t motionEpoch() { return gimbal_ ? gimbal_->motionEpoch() : 0; }
+    std::uint64_t steerEpoch() { return gimbal_ ? gimbal_->steerEpoch() : 0; }
     topotek::Telemetry telemetry() const;
     topotek::Stats stats() const;
     void postMessage(const QString& text);  // gọi được từ mọi luồng
@@ -52,7 +55,7 @@ signals:
 private:
     bool attach(std::unique_ptr<topotek::Transport> transport, char source, const std::string& error,
                 const QString& opened);
-    void finishJob(quint64 id, const QString& name, const QString& result);
+    void finishJob(quint64 id, const QString& name, const QString& result, bool quiet);
 
     std::unique_ptr<topotek::Gimbal> gimbal_;
     std::map<quint64, std::thread> jobs_;

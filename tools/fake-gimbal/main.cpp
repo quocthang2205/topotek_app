@@ -26,7 +26,8 @@ bool parseNumber(const char* text, T low, T high, T& out) {
 
 constexpr const char* kUsage =
     "usage: fake-gimbal [--port N] [--shortfall 0..1] [--delay-ms N] [--drop-every N]\n"
-    "                   [--no-duplicate] [--corrupt-crc] [--frozen] [--thermal]\n";
+    "                   [--no-duplicate] [--corrupt-crc] [--frozen] [--thermal]\n"
+    "                   [--no-card] [--no-rec-feedback]\n";
 
 bool parseArguments(int argc, char** argv, topotek::fake::Options& options) {
     for (int i = 1; i < argc; ++i) {
@@ -41,6 +42,10 @@ bool parseArguments(int argc, char** argv, topotek::fake::Options& options) {
             options.model.frozen = true;
         } else if (name == "--thermal") {
             options.thermalPush = true;
+        } else if (name == "--no-card") {
+            options.model.noCard = true;
+        } else if (name == "--no-rec-feedback") {
+            options.model.noRecordFeedback = true;
         } else if (name == "--port" && parseNumber(value, 0, 65535, number)) {
             options.port = static_cast<std::uint16_t>(number);
             ++i;

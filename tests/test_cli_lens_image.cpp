@@ -48,6 +48,35 @@ TEST_CASE(bitrateRead) {
     CHECK_EQ(silent.run({"bitrate", "read"}).code, 1);
 }
 
+TEST_CASE(noCardBlocksStartAndSnapButNeverStop) {
+    topotek::fake::Options options;
+    options.model.noCard = true;
+    CliRig rig(options);
+    const auto start = rig.run({"rec", "on"});
+    CHECK_EQ(start.code, 1);
+    CHECK(start.out.find("gimbal reports no TF card") != std::string::npos);
+    CHECK_EQ(rig.count("REC", "01"), 0);
+    CHECK_EQ(rig.run({"rec", "toggle"}).code, 1);
+    CHECK_EQ(rig.count("REC", "0A"), 0);
+    CHECK_EQ(rig.run({"snap"}).code, 1);
+    CHECK_EQ(rig.count("CAP"), 0);
+    CHECK_EQ(rig.run({"rec", "off"}).code, 0);
+    CHECK_EQ(rig.count("REC", "00"), 1);
+}
+
+TEST_CASE(recordFallsBackToStateWhenFileFeedbackIsMissing) {
+    topotek::fake::Options options;
+    options.model.noRecordFeedback = true;
+    CliRig rig(options);
+    const auto start = rig.run({"rec", "on"});
+    CHECK_EQ(start.code, 0);
+    CHECK(start.out.find("recording=True") != std::string::npos);
+    CHECK(start.out.find("gimbal reports recording") != std::string::npos);
+    const auto stop = rig.run({"rec", "off"});
+    CHECK_EQ(stop.code, 0);
+    CHECK(stop.out.find("recording=False") != std::string::npos);
+}
+
 // Rút "cáp" trong lúc đang quay: lệnh dừng không gửi được thì phải báo lỗi.
 TEST_CASE(failedSendExitsOne) {
     test::Pty pty;

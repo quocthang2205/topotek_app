@@ -43,6 +43,15 @@ GstFlowReturn onSample(GstAppSink* sink, gpointer user) {
     return GST_FLOW_OK;
 }
 
+GstFlowReturn onRtp(GstAppSink* sink, gpointer user) {
+    GstSample* sample = gst_app_sink_pull_sample(sink);
+    if (sample) {
+        static_cast<VideoPipeline*>(user)->recorder().submit(sample);
+        gst_sample_unref(sample);
+    }
+    return GST_FLOW_OK;
+}
+
 QString takeError(GError* error) {
     const QString text = error ? QString::fromUtf8(error->message) : QString("lỗi không rõ");
     g_clear_error(&error);
@@ -79,6 +88,7 @@ void VideoPipeline::stop() {
     retryTimer_.stop();
     teardown();
     emit statusChanged("video tắt");
+    emit stopped();
 }
 
 void VideoPipeline::launch() {
@@ -101,6 +111,12 @@ void VideoPipeline::launch() {
     callbacks.new_sample = onSample;
     gst_app_sink_set_callbacks(GST_APP_SINK(sink), &callbacks, this, nullptr);
     gst_object_unref(sink);
+    if (GstElement* encoded = gst_bin_get_by_name(GST_BIN(pipeline_), "rtp")) {
+        GstAppSinkCallbacks taps{};
+        taps.new_sample = onRtp;
+        gst_app_sink_set_callbacks(GST_APP_SINK(encoded), &taps, this, nullptr);
+        gst_object_unref(encoded);
+    }
     if (GstElement* source = gst_bin_get_by_name(GST_BIN(pipeline_), "src")) {
         if (!location_.isEmpty()) {
             g_object_set(source, "location", location_.toUtf8().constData(), nullptr);
@@ -131,13 +147,35 @@ void VideoPipeline::teardown() {
         gst_object_unref(pipeline_);
         pipeline_ = nullptr;
     }
+    // Nối lại thì mốc thời gian và codec có thể khác, không ghi tiếp vào file cũ được.
+    finishRecording("video bị ngắt");
+    recorder_.forgetStream();
     std::lock_guard<std::mutex> lock(frameMutex_);
     latest_ = QImage();
+}
+
+QString VideoPipeline::startRecording(const QString& path) {
+    return recorder_.start(path);
+}
+
+void VideoPipeline::stopRecording() {
+    finishRecording({});
+}
+
+void VideoPipeline::finishRecording(const QString& cause) {
+    if (!recorder_.isRecording()) {
+        return;
+    }
+    const QString problem = recorder_.stop();
+    emit recordingStopped(problem.isEmpty() ? cause : problem);
 }
 
 void VideoPipeline::checkBus() {
     if (!pipeline_) {
         return;
+    }
+    if (const QString problem = recorder_.takeError(); !problem.isEmpty()) {
+        finishRecording(problem);
     }
     GstBus* bus = gst_element_get_bus(pipeline_);
     GstMessage* message = gst_bus_pop_filtered(bus, static_cast<GstMessageType>(GST_MESSAGE_ERROR | GST_MESSAGE_EOS));

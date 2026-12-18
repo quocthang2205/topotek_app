@@ -152,3 +152,20 @@ TEST_CASE(invalidInputSendsNothingAndIsReported) {
     CHECK(rig.received().empty());
     CHECK(messages(rig).contains("outside the configured limits"));
 }
+
+TEST_CASE(recOffPressedWhileRecOnWaitsIsAlwaysTheLastRecWrite) {
+    topotek::fake::Options options;
+    options.delay = std::chrono::milliseconds(250);  // giữ Rec on ở bước đọc thẻ để tạo đúng cuộc đua
+    GuiRig rig(options);
+    rig.connectGimbal();
+    GuiRig::click(rig.button("Capture", "Rec on"));
+    CHECK(rig.sawSince(0, "SDC 00"));
+    GuiRig::click(rig.button("Capture", "Rec off"));
+    CHECK(test::pumpUntil([&] { return !rig.window.controller()->isBusy(); }, 8000));
+    std::vector<std::string> rec;
+    for (const auto& packet : rig.received()) {
+        if (packet.rfind("REC ", 0) == 0) rec.push_back(packet.substr(4));
+    }
+    CHECK(!rec.empty());
+    CHECK_EQ(rec.back(), std::string("00"));
+}

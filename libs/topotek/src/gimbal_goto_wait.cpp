@@ -29,6 +29,11 @@ std::uint64_t Gimbal::motionEpoch() {
     return motionEpoch_;
 }
 
+std::uint64_t Gimbal::steerEpoch() {
+    std::lock_guard<std::mutex> lock(motionMutex_);
+    return steerEpoch_;
+}
+
 bool Gimbal::motionUnchanged(std::uint64_t epoch) {
     std::lock_guard<std::mutex> lock(motionMutex_);
     return motionEpoch_ == epoch;
@@ -50,6 +55,7 @@ bool Gimbal::sendGotoIfUnchanged(double yaw, double pitch, const MoveOptions& mo
         proceed = !aborted_ && (!expected || motionEpoch_ == *expected);
         if (proceed) {
             epoch = ++motionEpoch_;
+            ++steerEpoch_;
             for (const auto& packet : packets) {
                 failed = !sendPacket(packet) || failed;
             }

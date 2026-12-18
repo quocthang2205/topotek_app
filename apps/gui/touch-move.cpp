@@ -3,23 +3,24 @@
 #include <cmath>
 #include <memory>
 
+#include "camera-view.h"
 #include "overlay.h"
 
 namespace {
 
 using topotek::Gimbal;
 
-// Ước lượng từ ống kính 5.15 mm trên cảm biến 1/2.8" theo trang bán lại, chưa đo trên máy.
-constexpr double kDefaultFovDeg = 57.0;
 constexpr int kSpeed = 30;
 constexpr double kDeadZone = 0.01;  // phần bề rộng hình: chạm gần giữa thì không xoay
-constexpr double kPi = 3.14159265358979323846;
 const char* const kReadJob = "đọc góc để xoay";
 
 struct Pending {
     std::optional<topotek::Attitude> from;
-    double yawStep = 0;
-    double pitchStep = 0;
+    QPointF offset;
+    double fov = kDefaultFovDeg;
+    double zoom = 1;
+    bool invertYaw = false;
+    bool invertPitch = false;
     std::uint64_t epoch = 0;
 };
 
@@ -46,14 +47,13 @@ PanelBase* makeTouchMove(GimbalController* controller, VideoWidget* video, QAbst
         if (std::hypot(offset.x(), offset.y()) < kDeadZone) {
             return;
         }
-        // Tiêu cự tính theo đơn vị "bề rộng hình", cùng đơn vị với offset.
-        const double focal = 0.5 * zoom->value() / std::tan(fov->value() * kPi / 360.0);
-        const auto degrees = [focal](double distance) { return std::atan(distance / focal) * 180.0 / kPi; };
         auto next = Pending{};
-        // Mặc định giống joystick: sang phải là yaw dương, lên trên là pitch âm.
-        next.yawStep = invertYaw->isChecked() ? -degrees(offset.x()) : degrees(offset.x());
-        next.pitchStep = invertPitch->isChecked() ? -degrees(offset.y()) : degrees(offset.y());
-        next.epoch = controller->motionEpoch();
+        next.offset = offset;
+        next.fov = fov->value();
+        next.zoom = zoom->value();
+        next.invertYaw = invertYaw->isChecked();
+        next.invertPitch = invertPitch->isChecked();
+        next.epoch = controller->steerEpoch();
         auto from = std::make_shared<std::optional<topotek::Attitude>>();
         const bool started = controller->runAsync(kReadJob, [from](Gimbal& g) {
             *from = g.attitude(topotek::AngleMode::Gyro);
@@ -66,11 +66,15 @@ PanelBase* makeTouchMove(GimbalController* controller, VideoWidget* video, QAbst
         QObject::connect(controller, &GimbalController::jobFinished, overlay,
                          [controller, pending, from](const QString& job, const QString&) {
                              // STOP hay lệnh chuyển động khác sau lúc chạm thì bỏ lần chạm này.
-                             if (job != kReadJob || !*from || controller->motionEpoch() != pending->epoch) {
+                             if (job != kReadJob || !*from || controller->steerEpoch() != pending->epoch) {
                                  return;
                              }
-                             const double yaw = (*from)->yaw + pending->yawStep;
-                             const double pitch = (*from)->pitch + pending->pitchStep;
+                             // Mặc định giống joystick: sang phải là yaw dương, lên trên là pitch âm.
+                             const Turn turn = turnTo(pending->offset.x(), pending->offset.y(), pending->fov,
+                                                      pending->zoom, (*from)->pitch);
+                             const double yaw =
+                                 std::remainder((*from)->yaw + (pending->invertYaw ? -turn.yaw : turn.yaw), 360.0);
+                             const double pitch = (*from)->pitch + (pending->invertPitch ? -turn.pitch : turn.pitch);
                              from->reset();  // kết nối cũ không được gửi lại ở lần chạm sau
                              controller->send("chạm để xoay", [yaw, pitch](Gimbal& g) {
                                  topotek::MoveOptions move;

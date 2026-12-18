@@ -82,6 +82,14 @@ PanelBase* makeCameraOverlay(GimbalController* controller) {
             {"Tự động", "Ban đêm", "Đèn sợi đốt", "Huỳnh quang", "Huỳnh quang ấm", "Ban ngày", "Nhiều mây",
              "Chạng vạng", "Bóng râm"}, 0, 0));
     markFullModelOnly(setting(overlay, "Bù sáng EV", "EVS", {"-3", "-2", "-1", "0", "+1", "+2", "+3"}, 3, 0));
+    auto* iso = overlay->row("ISO");
+    auto* isoLevel = overlay->combo(iso, {}, {"Tự động", "100", "200", "400", "800", "1600"});
+    isoLevel->setObjectName("cameraISO");
+    auto* applyIso = overlay->button(iso, "Đặt", [controller, isoLevel] {
+        const int level = isoLevel->currentIndex();
+        controller->send("ISO " + isoLevel->currentText(), [level](Gimbal& g) { return g.iso(level); });
+    }, "Theo PDF hãng năm 2020, chưa thử trên máy này. Máy này không trả giá trị ISO hiện tại.");
+    applyIso->setObjectName("applyISO");
     setting(overlay, "Ảnh chụp", "PIC", {"4 MP", "8 MP", "13 MP", "16 MP"}, 0, 0);
     setting(overlay, "Video", "VID", {"720p", "1080p"}, 1, 0);
 

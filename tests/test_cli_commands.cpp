@@ -1,4 +1,4 @@
-// Cả 46 lệnh: chạy với fake gimbal, và --dry-run (so byte, không gửi gì).
+// Cả 47 lệnh: chạy với fake gimbal, và --dry-run (so byte, không gửi gì).
 #include <set>
 #include <sstream>
 
@@ -64,7 +64,7 @@ TEST_CASE(tableCoversExactlyTheListedCommands) {
     for (const auto& testCase : test::cliCases()) {
         covered.insert(testCase.args.front());
     }
-    CHECK_EQ(listed.size(), std::size_t{46});
+    CHECK_EQ(listed.size(), std::size_t{47});
     CHECK(listed == covered);
 }
 
